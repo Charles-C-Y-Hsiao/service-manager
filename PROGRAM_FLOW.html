@@ -1,0 +1,502 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Service Manager Program Flow</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f5f7fb;
+      --paper: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --line: #d8e0eb;
+      --accent: #2563eb;
+      --code: #f1f5f9;
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      background: var(--bg);
+      font-family: "Segoe UI", "Noto Sans TC", Arial, sans-serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    .shell {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 24px 18px;
+      border-right: 1px solid var(--line);
+      background: #eef3f9;
+      overflow: auto;
+    }
+
+    .sidebar h1 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      line-height: 1.25;
+    }
+
+    .sidebar p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .mobile-toc {
+      display: none;
+    }
+
+    .toc {
+      display: grid;
+      gap: 2px;
+    }
+
+    .toc a {
+      display: block;
+      padding: 7px 8px;
+      border-radius: 6px;
+      color: #334155;
+      font-size: 14px;
+      text-decoration: none;
+    }
+
+    .toc a:hover {
+      color: var(--accent);
+      background: #ffffff;
+    }
+
+    .mobile-toc select {
+      width: 100%;
+      height: 38px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 0 10px;
+      color: var(--text);
+      background: #ffffff;
+      font: inherit;
+      font-size: 14px;
+    }
+
+    .content-wrap {
+      padding: 32px;
+    }
+
+    .content {
+      width: min(1120px, 100%);
+      margin: 0 auto;
+      padding: 36px 44px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper);
+      box-shadow: 0 18px 45px rgba(15, 23, 42, .08);
+    }
+
+    h1,
+    h2,
+    h3 {
+      line-height: 1.28;
+    }
+
+    h1 {
+      margin-top: 0;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+      font-size: 30px;
+    }
+
+    h2 {
+      margin-top: 42px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      font-size: 24px;
+    }
+
+    h3 {
+      margin-top: 28px;
+      font-size: 18px;
+    }
+
+    a {
+      color: var(--accent);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 24px;
+      font-size: 14px;
+    }
+
+    th,
+    td {
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      vertical-align: top;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    th {
+      background: #f8fafc;
+      text-align: left;
+    }
+
+    code {
+      padding: 2px 5px;
+      border-radius: 4px;
+      background: var(--code);
+      font-family: Consolas, "Courier New", monospace;
+      font-size: .92em;
+    }
+
+    pre {
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--code);
+      overflow: auto;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    pre code {
+      padding: 0;
+      background: transparent;
+    }
+
+    .mermaid {
+      margin: 22px 0 30px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #ffffff;
+      overflow: auto;
+      text-align: center;
+    }
+
+    .mermaid svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .loading,
+    .error {
+      padding: 18px;
+      border-radius: var(--radius);
+      background: #fff7ed;
+      color: #9a3412;
+    }
+
+    @media (max-width: 900px) {
+      .shell {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: fixed;
+        z-index: 20;
+        height: auto;
+        width: 100%;
+        padding: 12px 14px;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+        box-shadow: 0 8px 24px rgba(15, 23, 42, .08);
+      }
+
+      .sidebar h1 {
+        font-size: 16px;
+      }
+
+      .sidebar p,
+      .toc {
+        display: none;
+      }
+
+      .mobile-toc {
+        display: block;
+        margin-top: 10px;
+      }
+
+      .content-wrap {
+        height: 100vh;
+        padding: 128px 12px 16px;
+        overflow: auto;
+        scroll-padding-top: 128px;
+      }
+
+      .content {
+        padding: 24px 18px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      body,
+      .shell,
+      .content-wrap,
+      .content {
+        max-width: 100vw;
+        overflow-x: hidden;
+      }
+
+      .sidebar {
+        padding: 10px 12px;
+      }
+
+      .content-wrap {
+        padding: 124px 10px 14px;
+        scroll-padding-top: 124px;
+      }
+
+      .content {
+        padding: 20px 14px;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+
+      h2 {
+        font-size: 20px;
+      }
+
+      h3 {
+        font-size: 17px;
+      }
+
+      table,
+      thead,
+      tbody,
+      tr,
+      th,
+      td {
+        display: block;
+        width: 100%;
+      }
+
+      table {
+        border: 0;
+        font-size: 14px;
+      }
+
+      thead {
+        display: none;
+      }
+
+      tr {
+        margin: 0 0 12px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: #ffffff;
+        overflow: hidden;
+      }
+
+      th,
+      td {
+        border: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      tr > :last-child {
+        border-bottom: 0;
+      }
+
+      td:first-child,
+      th:first-child {
+        color: #0f172a;
+        background: #f8fafc;
+        font-weight: 700;
+      }
+
+      pre {
+        padding: 12px;
+        overflow-x: hidden;
+      }
+
+      code {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+
+      .mermaid {
+        padding: 10px;
+        overflow-x: hidden;
+      }
+
+      .mermaid svg {
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <h1>Service Manager Flow</h1>
+      <p>讀取 PROGRAM_FLOW.md，並使用 Mermaid CDN 渲染流程圖。</p>
+      <div class="mobile-toc">
+        <select id="sectionSelect" aria-label="Select section">
+          <option value="">章節目錄</option>
+        </select>
+      </div>
+      <nav id="toc" class="toc" aria-label="Contents"></nav>
+    </aside>
+    <main class="content-wrap">
+      <article id="content" class="content">
+        <div class="loading">Loading PROGRAM_FLOW.md...</div>
+      </article>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+
+    const contentEl = document.getElementById('content');
+    const tocEl = document.getElementById('toc');
+    const sectionSelect = document.getElementById('sectionSelect');
+    const contentWrap = document.querySelector('.content-wrap');
+
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'loose',
+      theme: 'default',
+      flowchart: {
+        htmlLabels: true,
+        curve: 'basis',
+      },
+    });
+
+    marked.setOptions({
+      gfm: true,
+      breaks: false,
+      headerIds: false,
+      mangle: false,
+    });
+
+    function slugify(text) {
+      return text
+        .trim()
+        .toLowerCase()
+        .replace(/[^\p{L}\p{N}]+/gu, '-')
+        .replace(/^-+|-+$/g, '') || 'section';
+    }
+
+    function makeUniqueSlug(base, used) {
+      let slug = base;
+      let index = 2;
+      while (used.has(slug)) {
+        slug = `${base}-${index}`;
+        index += 1;
+      }
+      used.add(slug);
+      return slug;
+    }
+
+    function buildToc() {
+      const used = new Set();
+      const headings = [...contentEl.querySelectorAll('h1, h2, h3')];
+      tocEl.innerHTML = '';
+      sectionSelect.innerHTML = '<option value="">章節目錄</option>';
+
+      headings.forEach((heading) => {
+        const slug = makeUniqueSlug(slugify(heading.textContent), used);
+        heading.id = slug;
+
+        if (heading.tagName === 'H1') return;
+
+        const link = document.createElement('a');
+        link.href = `#${slug}`;
+        link.textContent = heading.textContent;
+        link.style.paddingLeft = heading.tagName === 'H3' ? '20px' : '8px';
+        tocEl.appendChild(link);
+
+        const option = document.createElement('option');
+        option.value = slug;
+        option.textContent = `${heading.tagName === 'H3' ? '  - ' : ''}${heading.textContent}`;
+        sectionSelect.appendChild(option);
+      });
+    }
+
+    function scrollToSection(sectionId) {
+      const target = document.getElementById(sectionId);
+      if (!target) return;
+
+      if (window.matchMedia('(max-width: 900px)').matches) {
+        const top = target.offsetTop - contentEl.offsetTop;
+        contentWrap.scrollTo({
+          top: Math.max(0, top - 12),
+          behavior: 'smooth',
+        });
+        return;
+      }
+
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    sectionSelect.addEventListener('change', () => {
+      if (!sectionSelect.value) return;
+      scrollToSection(sectionSelect.value);
+      history.replaceState(null, '', `#${sectionSelect.value}`);
+    });
+
+    window.addEventListener('hashchange', () => {
+      const sectionId = decodeURIComponent(location.hash.slice(1));
+      if (sectionId) scrollToSection(sectionId);
+    });
+
+    function prepareMermaidBlocks() {
+      contentEl.querySelectorAll('pre code.language-mermaid').forEach((code, index) => {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'mermaid';
+        wrapper.textContent = code.textContent;
+        wrapper.dataset.index = String(index);
+        code.closest('pre').replaceWith(wrapper);
+      });
+    }
+
+    async function loadDocument() {
+      try {
+        const response = await fetch('PROGRAM_FLOW.md', { cache: 'no-store' });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+        const markdown = await response.text();
+        contentEl.innerHTML = marked.parse(markdown);
+        prepareMermaidBlocks();
+        buildToc();
+        await mermaid.run({ nodes: [...contentEl.querySelectorAll('.mermaid')] });
+        if (location.hash) {
+          requestAnimationFrame(() => {
+            scrollToSection(decodeURIComponent(location.hash.slice(1)));
+          });
+        }
+      } catch (error) {
+        contentEl.innerHTML = `
+          <div class="error">
+            <strong>Unable to render PROGRAM_FLOW.md.</strong><br>
+            ${String(error.message || error)}
+          </div>
+        `;
+      }
+    }
+
+    loadDocument();
+  </script>
+</body>
+</html>

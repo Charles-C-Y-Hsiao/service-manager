@@ -1,0 +1,5 @@
+2026-06-17T00:13:20: HTTP+WS server is running on:
+2026-06-17T00:13:20:   http://localhost:3011
+2026-06-17T00:13:20:   http://localhost:3011/week/
+2026-06-17T00:13:20:   http://localhost:3011/month/
+2026-06-17T00:13:20: 預設 userId = 00666888（沒帶 userId 時會用這個）

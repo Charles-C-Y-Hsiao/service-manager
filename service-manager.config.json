@@ -1,0 +1,95 @@
+{
+  "manager": {
+    "port": 3010,
+    "pollIntervalMs": 5000,
+    "pm2Home": "C:\\Web_Practice\\0-bat\\.pm2",
+    "pm2Candidates": [
+      "C:\\Web_Practice\\node_modules\\.bin\\pm2.cmd",
+      "pm2.cmd",
+      "pm2"
+    ]
+  },
+  "services": [
+    {
+      "name": "code-mgmt",
+      "title": "Code Management",
+      "cwd": "C:\\Web_Practice\\AG_Grid\\code_mgmt_v3",
+      "script": "code_mgmt_server_v1t.js",
+      "port": 3008,
+      "healthUrl": "http://localhost:3008",
+      "registeredAt": "2026-06-15T17:00:02.981Z"
+    },
+    {
+      "name": "port-mgmt",
+      "title": "Port Management",
+      "cwd": "C:\\Web_Practice\\AG_Grid\\port_mgmt\\port_mgmt_v1",
+      "script": "port_mgmt_server.js",
+      "port": 3001,
+      "healthUrl": "http://localhost:3001",
+      "registeredAt": "2026-06-15T17:00:02.982Z"
+    },
+    {
+      "name": "tool-box",
+      "title": "Tool Box with AG Grid",
+      "cwd": "C:\\Web_Practice\\Function\\tool-box\\tool-box_v8_with_ag-grid",
+      "script": "ag_sql_with_form_server.js",
+      "port": 3005,
+      "healthUrl": "http://localhost:3005",
+      "registeredAt": "2026-06-15T17:00:02.982Z"
+    },
+    {
+      "name": "weekly-data",
+      "title": "Weekly Data",
+      "cwd": "C:\\Web_Practice\\Function\\WeeklyData\\WeeklyData_v6",
+      "script": "weekly_data_server_v6.js",
+      "port": 3007,
+      "healthUrl": "http://localhost:3007",
+      "registeredAt": "2026-06-15T17:00:02.982Z"
+    },
+    {
+      "name": "attach-file",
+      "title": "Upload File",
+      "cwd": "C:\\Web_Practice\\Function\\Attach_file",
+      "script": "attach_file_server.js",
+      "port": 3006,
+      "healthUrl": "http://localhost:3006",
+      "registeredAt": "2026-06-15T17:00:02.982Z"
+    },
+    {
+      "name": "quill-text-v6",
+      "title": "Quill Text version6",
+      "cwd": "C:\\Web_Practice\\0-Text_js\\text-v6",
+      "script": "text_server-v6.js",
+      "port": 5050,
+      "healthUrl": "http://localhost:5050",
+      "registeredAt": "2026-06-15T17:00:02.982Z"
+    },
+    {
+      "name": "dashboard-server",
+      "title": "external_fetch",
+      "cwd": "C:\\Web_Practice\\Function\\!Practice\\external_fetch",
+      "script": "dashboard_server.js",
+      "port": 3002,
+      "healthUrl": "http://localhost:3002",
+      "registeredAt": "2026-06-15T17:03:01.550Z"
+    },
+    {
+      "name": "calendar-views-server",
+      "title": "week/month calendar",
+      "cwd": "C:\\Web_Practice\\Function\\calendar-views\\calendar-views-v2",
+      "script": "calendar-views-server.js",
+      "port": 3011,
+      "healthUrl": "http://localhost:3011",
+      "registeredAt": "2026-06-16T16:09:53.937Z"
+    },
+    {
+      "name": "server",
+      "title": "progress",
+      "cwd": "C:\\Web_Practice\\Function\\!Practice\\progress",
+      "script": "server.js",
+      "port": 3012,
+      "healthUrl": "http://localhost:3012",
+      "registeredAt": "2026-06-19T06:46:35.418Z"
+    }
+  ]
+}

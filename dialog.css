@@ -1,0 +1,93 @@
+.dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.22);
+}
+
+.dialog-card {
+  width: min(560px, calc(100vw - 32px));
+  background: var(--panel, #fff);
+  color: var(--ink, #1f2937);
+  border: 1px solid var(--line, #d9e0ea);
+  border-radius: 8px;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.22);
+  overflow: hidden;
+}
+
+.dialog-body {
+  padding: 24px 26px 18px;
+}
+
+.dialog-title {
+  margin: 0 0 14px;
+  color: var(--ink, #1f2937);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.dialog-message {
+  margin: 0;
+  color: var(--ink, #1f2937);
+  font-size: 15px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+
+.dialog-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  color: var(--ink, #1f2937);
+  font-size: 14px;
+}
+
+.dialog-option input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--blue, #2563eb);
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 0 26px 24px;
+}
+
+.dialog-button {
+  min-width: 78px;
+  min-height: 36px;
+  border: 1px solid var(--line, #d9e0ea);
+  border-radius: 8px;
+  background: var(--panel, #fff);
+  color: var(--ink, #1f2937);
+  font: inherit;
+  cursor: pointer;
+}
+
+.dialog-button:hover {
+  border-color: #9eb0c7;
+}
+
+.dialog-button-primary {
+  border-color: var(--blue, #2563eb);
+  background: var(--blue, #2563eb);
+  color: #fff;
+}
+
+.dialog-button-primary:focus {
+  outline: 3px solid #bfdbfe;
+  outline-offset: 2px;
+}
+
+.dialog-button-danger {
+  border-color: var(--red, #b42318);
+  background: var(--red, #b42318);
+  color: #fff;
+}

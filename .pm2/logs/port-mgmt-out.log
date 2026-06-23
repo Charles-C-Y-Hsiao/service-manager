@@ -1,0 +1,53 @@
+2026-06-15T23:37:20: Server is running on http://localhost:3001
+2026-06-16T01:37:28: Server is running on http://localhost:3001
+2026-06-17T00:00:39: Server is running on http://localhost:3001
+2026-06-17T00:11:22: incoming payload: {
+2026-06-17T00:11:22:   uuid: 'e409f9d3-e527-4908-a748-5484aab52010',
+2026-06-17T00:11:22:   port: '',
+2026-06-17T00:11:22:   comment: '',
+2026-06-17T00:11:22:   remark: ''
+2026-06-17T00:11:22: }
+2026-06-17T00:11:48: incoming payload: {
+2026-06-17T00:11:48:   port: '3010',
+2026-06-17T00:11:48:   comment: 'Service Manager',
+2026-06-17T00:11:48:   remark: { ops: [ [Object] ] },
+2026-06-17T00:11:48:   uuid: 'e409f9d3-e527-4908-a748-5484aab52010'
+2026-06-17T00:11:48: }
+2026-06-17T00:11:59: incoming payload: {
+2026-06-17T00:11:59:   port: '',
+2026-06-17T00:11:59:   comment: 'Rest',
+2026-06-17T00:11:59:   remark: { ops: [ [Object] ] },
+2026-06-17T00:11:59:   uuid: 'd9a57d9a-c8b4-4ab4-be69-1502a15590c2'
+2026-06-17T00:11:59: }
+2026-06-17T00:12:02: incoming payload: {
+2026-06-17T00:12:02:   uuid: '512b94ae-3b9c-449c-b75c-e1a3fb226406',
+2026-06-17T00:12:02:   port: '',
+2026-06-17T00:12:02:   comment: '',
+2026-06-17T00:12:02:   remark: ''
+2026-06-17T00:12:02: }
+2026-06-17T00:12:50: incoming payload: {
+2026-06-17T00:12:50:   port: '3011',
+2026-06-17T00:12:50:   comment: 'week & month calendar |',
+2026-06-17T00:12:50:   remark: { ops: [ [Object] ] },
+2026-06-17T00:12:50:   uuid: '512b94ae-3b9c-449c-b75c-e1a3fb226406'
+2026-06-17T00:12:50: }
+2026-06-17T22:44:19: Server is running on http://localhost:3001
+2026-06-17T22:56:20: incoming payload: {
+2026-06-17T22:56:20:   port: '',
+2026-06-17T22:56:20:   comment: 'Rest',
+2026-06-17T22:56:20:   remark: { ops: [ [Object] ] },
+2026-06-17T22:56:20:   uuid: 'd9a57d9a-c8b4-4ab4-be69-1502a15590c2'
+2026-06-17T22:56:20: }
+2026-06-17T22:56:22: incoming payload: {
+2026-06-17T22:56:22:   uuid: 'ae2c82f7-9c3d-48fd-8500-70469c936b5a',
+2026-06-17T22:56:22:   port: '',
+2026-06-17T22:56:22:   comment: '',
+2026-06-17T22:56:22:   remark: ''
+2026-06-17T22:56:22: }
+2026-06-17T22:56:55: incoming payload: {
+2026-06-17T22:56:55:   port: '3012',
+2026-06-17T22:56:55:   comment: 'progress',
+2026-06-17T22:56:55:   remark: { ops: [ [Object] ] },
+2026-06-17T22:56:55:   uuid: 'ae2c82f7-9c3d-48fd-8500-70469c936b5a'
+2026-06-17T22:56:55: }
+2026-06-21T22:05:11: Server is running on http://localhost:3001

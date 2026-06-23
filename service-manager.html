@@ -1,0 +1,89 @@
+﻿<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Service Manager</title>
+  <link rel="stylesheet" href="dialog.css">
+  <!-- Includes all JS & CSS for the JavaScript Data Grid -->
+  <script src="https://cdn.jsdelivr.net/npm/ag-grid-community/dist/ag-grid-community.min.js"></script>
+  <link rel="stylesheet" href="service-manager.css">
+</head>
+<body>
+  <main class="shell">
+    <div class="topbar">
+      <div>
+        <h1>Service Manager</h1>
+        <div class="subtitle" id="lastChecked">Loading services...</div>
+      </div>
+      <div class="toolbar">
+        <button id="addServiceButton">Add Service</button>
+        <button id="eventsToggleButton">Events</button>
+        <button id="filesToggleButton">Show Files</button>
+        <button class="primary" id="refreshButton">Refresh</button>
+      </div>
+    </div>
+
+    <section class="stats">
+      <div class="stat">
+        <div class="stat-label">Total</div>
+        <div class="stat-value" id="statTotal">0</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">PM2 Online</div>
+        <div class="stat-value" id="statOnline">0</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Healthy</div>
+        <div class="stat-value" id="statHealthy">0</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Stopped</div>
+        <div class="stat-value" id="statStopped">0</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Offline</div>
+        <div class="stat-value" id="statOffline">0</div>
+      </div>
+    </section>
+
+    <div class="notice" id="pm2Notice"></div>
+    <section class="events-panel" id="eventsPanel" hidden>
+      <div class="events-header">
+        <h2>Service Events</h2>
+        <span id="eventsCount">0 events</span>
+      </div>
+      <div class="events-list" id="eventsList"></div>
+    </section>
+    <section class="add-service-panel" id="addServicePanel" hidden>
+      <label>
+        <span>Port</span>
+        <input id="newServicePort" type="number" min="1" max="65535" placeholder="3009">
+      </label>
+      <label>
+        <span>Folder</span>
+        <input id="newServiceFolder" type="text" placeholder="C:\Web_Practice\Function\Example">
+      </label>
+      <label>
+        <span>Script</span>
+        <input id="newServiceScript" type="text" placeholder="server.js">
+      </label>
+      <div class="add-service-actions">
+        <button class="primary" id="saveServiceButton">Save</button>
+        <button id="cancelServiceButton">Cancel</button>
+      </div>
+    </section>
+    <div class="grid_wrapper">
+      <section class="grid-wrap ag-theme-quartz" id="serviceGrid"></section>
+    </div>
+    <div class="grid-statusbar" id="gridStatusBar">
+      <span><strong>total:</strong> 0 services, 0 of 0</span>
+    </div>
+    
+  </main>
+
+  <script src="dialog.js"></script>
+  <script src="service-manager-api.js"></script>
+  <script src="service-manager-app.js"></script>
+</body>
+</html>

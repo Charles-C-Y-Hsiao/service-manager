@@ -1,0 +1,48 @@
+(function () {
+  async function requestJson(url, options = {}) {
+    const response = await fetch(url, options);
+    const data = await response.json();
+
+    if (!response.ok || data.ok === false) {
+      throw new Error(data.error || `Request failed: ${response.status}`);
+    }
+
+    return data;
+  }
+
+  window.ServiceManagerApi = {
+    getConfig() {
+      return requestJson("/api/config");
+    },
+    getStatus() {
+      return requestJson("/api/status");
+    },
+    getServiceEvents() {
+      return requestJson("/api/service-events");
+    },
+    addService(payload) {
+      return requestJson("/api/services", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+    },
+    updateServiceConfig(name, payload) {
+      return requestJson(`/api/services/${encodeURIComponent(name)}/config`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+    },
+    runServiceAction(name, action) {
+      return requestJson(`/api/services/${encodeURIComponent(name)}/${action}`, {
+        method: "POST"
+      });
+    },
+    deleteService(name) {
+      return requestJson(`/api/services/${encodeURIComponent(name)}`, {
+        method: "DELETE"
+      });
+    }
+  };
+})();
