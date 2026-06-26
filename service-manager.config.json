@@ -2,7 +2,7 @@
   "manager": {
     "port": 3010,
     "pollIntervalMs": 5000,
-    "pm2Home": "C:\\Web_Practice\\0-bat\\.pm2",
+    "pm2Home": ".pm2",
     "pm2Candidates": [
       "C:\\Web_Practice\\node_modules\\.bin\\pm2.cmd",
       "pm2.cmd",
@@ -11,15 +11,6 @@
   },
   "services": [
     {
-      "name": "code-mgmt",
-      "title": "Code Management",
-      "cwd": "C:\\Web_Practice\\AG_Grid\\code_mgmt_v3",
-      "script": "code_mgmt_server_v1t.js",
-      "port": 3008,
-      "healthUrl": "http://localhost:3008",
-      "registeredAt": "2026-06-15T17:00:02.981Z"
-    },
-    {
       "name": "port-mgmt",
       "title": "Port Management",
       "cwd": "C:\\Web_Practice\\AG_Grid\\port_mgmt\\port_mgmt_v1",
@@ -27,6 +18,24 @@
       "port": 3001,
       "healthUrl": "http://localhost:3001",
       "registeredAt": "2026-06-15T17:00:02.982Z"
+    },
+    {
+      "name": "server",
+      "title": "progress",
+      "cwd": "C:\\Web_Practice\\Function\\!Practice\\progress\\progress_v2",
+      "script": "server.js",
+      "port": 3012,
+      "healthUrl": "http://localhost:3012",
+      "registeredAt": "2026-06-19T06:46:35.418Z"
+    },
+    {
+      "name": "code-mgmt",
+      "title": "Code Management",
+      "cwd": "C:\\Web_Practice\\AG_Grid\\code_mgmt_v3",
+      "script": "code_mgmt_server_v1t.js",
+      "port": 3008,
+      "healthUrl": "http://localhost:3008",
+      "registeredAt": "2026-06-15T17:00:02.981Z"
     },
     {
       "name": "tool-box",
@@ -76,20 +85,11 @@
     {
       "name": "calendar-views-server",
       "title": "week/month calendar",
-      "cwd": "C:\\Web_Practice\\Function\\calendar-views\\calendar-views-v2",
+      "cwd": "C:\\Web_Practice\\Function\\calendar\\calendar-views-v2",
       "script": "calendar-views-server.js",
       "port": 3011,
       "healthUrl": "http://localhost:3011",
       "registeredAt": "2026-06-16T16:09:53.937Z"
-    },
-    {
-      "name": "server",
-      "title": "progress",
-      "cwd": "C:\\Web_Practice\\Function\\!Practice\\progress",
-      "script": "server.js",
-      "port": 3012,
-      "healthUrl": "http://localhost:3012",
-      "registeredAt": "2026-06-19T06:46:35.418Z"
     }
   ]
 }

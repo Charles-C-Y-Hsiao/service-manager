@@ -51,3 +51,167 @@
 2026-06-17T22:56:55:   uuid: 'ae2c82f7-9c3d-48fd-8500-70469c936b5a'
 2026-06-17T22:56:55: }
 2026-06-21T22:05:11: Server is running on http://localhost:3001
+2026-06-26T06:51:52: Server is running on http://localhost:3001
+2026-06-26T07:37:18: Server is running on http://localhost:3001
+2026-06-26T07:39:01: incoming payload: {
+2026-06-26T07:39:01:   port: '3010',
+2026-06-26T07:39:01:   comment: 'Service Manager',
+2026-06-26T07:39:01:   remark: { ops: [ [Object], [Object], [Object] ] },
+2026-06-26T07:39:01:   uuid: 'e409f9d3-e527-4908-a748-5484aab52010'
+2026-06-26T07:39:01: }
+2026-06-26T07:39:24: incoming payload: {
+2026-06-26T07:39:24:   port: '3010',
+2026-06-26T07:39:24:   comment: 'Service Manager',
+2026-06-26T07:39:24:   remark: { ops: [ [Object], [Object], [Object] ] },
+2026-06-26T07:39:24:   uuid: 'e409f9d3-e527-4908-a748-5484aab52010'
+2026-06-26T07:39:24: }
+2026-06-26T07:39:30: incoming payload: {
+2026-06-26T07:39:30:   port: '3010',
+2026-06-26T07:39:30:   comment: 'Service Manager',
+2026-06-26T07:39:30:   remark: { ops: [ [Object] ] },
+2026-06-26T07:39:30:   uuid: 'e409f9d3-e527-4908-a748-5484aab52010'
+2026-06-26T07:39:30: }
+2026-06-26T07:56:49: Server is running on http://localhost:3001
+2026-06-26T09:45:18: Server is running on http://localhost:3001
+2026-06-26T09:46:02: incoming payload: {
+2026-06-26T09:46:02:   port: '3012',
+2026-06-26T09:46:02:   comment: 'progress',
+2026-06-26T09:46:02:   remark: { ops: [ [Object], [Object], [Object] ] },
+2026-06-26T09:46:02:   uuid: 'ae2c82f7-9c3d-48fd-8500-70469c936b5a'
+2026-06-26T09:46:02: }
+2026-06-26T09:48:09: incoming payload: {
+2026-06-26T09:48:09:   port: '',
+2026-06-26T09:48:09:   comment: 'accordion',
+2026-06-26T09:48:09:   remark: { ops: [ [Object], [Object], [Object] ] },
+2026-06-26T09:48:09:   uuid: '38242fcf-f6eb-4192-89d5-3cf3feac9c1d'
+2026-06-26T09:48:09: }
+2026-06-26T09:51:35: incoming payload: {
+2026-06-26T09:51:35:   port: '3012',
+2026-06-26T09:51:35:   comment: 'progress',
+2026-06-26T09:51:35:   remark: { ops: [ [Object], [Object], [Object] ] },
+2026-06-26T09:51:35:   uuid: 'ae2c82f7-9c3d-48fd-8500-70469c936b5a'
+2026-06-26T09:51:35: }
+2026-06-26T09:51:57: incoming payload: {
+2026-06-26T09:51:57:   port: '3012',
+2026-06-26T09:51:57:   comment: 'progress',
+2026-06-26T09:51:57:   remark: { ops: [ [Object], [Object], [Object] ] },
+2026-06-26T09:51:57:   uuid: 'ae2c82f7-9c3d-48fd-8500-70469c936b5a'
+2026-06-26T09:51:57: }
+2026-06-26T10:04:57: incoming payload: {
+2026-06-26T10:04:57:   port: '3012',
+2026-06-26T10:04:57:   comment: 'progress',
+2026-06-26T10:04:57:   remark: { ops: [ [Object], [Object], [Object] ] },
+2026-06-26T10:04:57:   uuid: 'ae2c82f7-9c3d-48fd-8500-70469c936b5a'
+2026-06-26T10:04:57: }
+2026-06-26T10:25:40: incoming payload: {
+2026-06-26T10:25:40:   port: '3011',
+2026-06-26T10:25:40:   comment: 'week & month calendar |',
+2026-06-26T10:25:40:   remark: { ops: [ [Object], [Object], [Object] ] },
+2026-06-26T10:25:40:   uuid: '512b94ae-3b9c-449c-b75c-e1a3fb226406'
+2026-06-26T10:25:40: }
+2026-06-26T15:07:44: Server is running on http://localhost:3001
+2026-06-26T15:15:23: Server is running on http://localhost:3001
+2026-06-26T15:16:57: Server is running on http://localhost:3001
+2026-06-26T15:17:11: incoming payload: {
+2026-06-26T15:17:11:   port: '',
+2026-06-26T15:17:11:   comment: 'tt',
+2026-06-26T15:17:11:   remark: { ops: [ [Object], [Object], [Object] ] },
+2026-06-26T15:17:11:   uuid: '72bc527e-6e11-4297-9d4c-d0a40f4bfe47'
+2026-06-26T15:17:11: }
+2026-06-26T15:17:47: incoming payload: {
+2026-06-26T15:17:47:   uuid: '22388cd7-6efb-45fd-82b9-669cbc76fc90',
+2026-06-26T15:17:47:   port: '',
+2026-06-26T15:17:47:   comment: '',
+2026-06-26T15:17:47:   remark: ''
+2026-06-26T15:17:47: }
+2026-06-26T15:17:51: incoming payload: {
+2026-06-26T15:17:51:   port: '',
+2026-06-26T15:17:51:   comment: '2',
+2026-06-26T15:17:51:   remark: { ops: [ [Object] ] },
+2026-06-26T15:17:51:   uuid: '22388cd7-6efb-45fd-82b9-669cbc76fc90'
+2026-06-26T15:17:51: }
+2026-06-26T15:17:59: incoming payload: {
+2026-06-26T15:17:59:   uuid: '23d7648f-b292-4d1a-ae4f-2c2caf2bf16a',
+2026-06-26T15:17:59:   port: '',
+2026-06-26T15:17:59:   comment: '',
+2026-06-26T15:17:59:   remark: ''
+2026-06-26T15:17:59: }
+2026-06-26T15:18:02: incoming payload: {
+2026-06-26T15:18:02:   port: '',
+2026-06-26T15:18:02:   comment: '2',
+2026-06-26T15:18:02:   remark: { ops: [ [Object] ] },
+2026-06-26T15:18:02:   uuid: '23d7648f-b292-4d1a-ae4f-2c2caf2bf16a'
+2026-06-26T15:18:02: }
+2026-06-26T15:18:08: incoming payload: {
+2026-06-26T15:18:08:   uuid: 'ae9a7ac3-96ff-41e0-92db-0d95ab7bcca2',
+2026-06-26T15:18:08:   port: '',
+2026-06-26T15:18:08:   comment: '',
+2026-06-26T15:18:08:   remark: ''
+2026-06-26T15:18:08: }
+2026-06-26T15:18:11: incoming payload: {
+2026-06-26T15:18:11:   port: '',
+2026-06-26T15:18:11:   comment: '2',
+2026-06-26T15:18:11:   remark: { ops: [ [Object] ] },
+2026-06-26T15:18:11:   uuid: 'ae9a7ac3-96ff-41e0-92db-0d95ab7bcca2'
+2026-06-26T15:18:11: }
+2026-06-26T15:18:28: incoming payload: {
+2026-06-26T15:18:28:   port: '',
+2026-06-26T15:18:28:   comment: 'tt',
+2026-06-26T15:18:28:   remark: { ops: [ [Object], [Object], [Object], [Object], [Object] ] },
+2026-06-26T15:18:28:   uuid: '72bc527e-6e11-4297-9d4c-d0a40f4bfe47'
+2026-06-26T15:18:28: }
+2026-06-26T15:18:35: incoming payload: {
+2026-06-26T15:18:35:   port: '',
+2026-06-26T15:18:35:   comment: 'tt',
+2026-06-26T15:18:35:   remark: { ops: [ [Object], [Object], [Object] ] },
+2026-06-26T15:18:35:   uuid: '72bc527e-6e11-4297-9d4c-d0a40f4bfe47'
+2026-06-26T15:18:35: }
+2026-06-26T15:28:00: Server is running on http://localhost:3001
+2026-06-26T15:28:14: incoming payload: {
+2026-06-26T15:28:14:   port: '',
+2026-06-26T15:28:14:   comment: 'tt',
+2026-06-26T15:28:14:   remark: { ops: [ [Object], [Object] ] },
+2026-06-26T15:28:14:   uuid: '72bc527e-6e11-4297-9d4c-d0a40f4bfe47'
+2026-06-26T15:28:14: }
+2026-06-26T15:30:23: Server is running on http://localhost:3001
+2026-06-26T15:30:29: incoming payload: {
+2026-06-26T15:30:29:   uuid: 'f3004ca0-18f9-444e-b108-69487b4d50f6',
+2026-06-26T15:30:29:   port: '',
+2026-06-26T15:30:29:   comment: '',
+2026-06-26T15:30:29:   remark: ''
+2026-06-26T15:30:29: }
+2026-06-26T15:30:33: incoming payload: {
+2026-06-26T15:30:33:   port: '',
+2026-06-26T15:30:33:   comment: '1',
+2026-06-26T15:30:33:   remark: { ops: [ [Object] ] },
+2026-06-26T15:30:33:   uuid: 'f3004ca0-18f9-444e-b108-69487b4d50f6'
+2026-06-26T15:30:33: }
+2026-06-26T15:32:45: Server is running on http://localhost:3001
+2026-06-26T15:33:10: incoming payload: {
+2026-06-26T15:33:10:   uuid: '7341190c-64e6-4c2e-8329-1b6c13c9fbe6',
+2026-06-26T15:33:10:   port: '',
+2026-06-26T15:33:10:   comment: '',
+2026-06-26T15:33:10:   remark: ''
+2026-06-26T15:33:10: }
+2026-06-26T15:33:15: incoming payload: {
+2026-06-26T15:33:15:   port: '',
+2026-06-26T15:33:15:   comment: '1',
+2026-06-26T15:33:15:   remark: { ops: [ [Object] ] },
+2026-06-26T15:33:15:   uuid: '7341190c-64e6-4c2e-8329-1b6c13c9fbe6'
+2026-06-26T15:33:15: }
+2026-06-26T15:37:55: Server is running on http://localhost:3001
+2026-06-26T15:38:00: incoming payload: {
+2026-06-26T15:38:00:   uuid: '137cf9c9-9dd4-4c41-88d1-d503746b09c7',
+2026-06-26T15:38:00:   port: '',
+2026-06-26T15:38:00:   comment: '',
+2026-06-26T15:38:00:   remark: ''
+2026-06-26T15:38:00: }
+2026-06-26T15:38:06: incoming payload: {
+2026-06-26T15:38:06:   port: '1',
+2026-06-26T15:38:06:   comment: '1',
+2026-06-26T15:38:06:   remark: { ops: [ [Object] ] },
+2026-06-26T15:38:06:   uuid: '137cf9c9-9dd4-4c41-88d1-d503746b09c7'
+2026-06-26T15:38:06: }
+2026-06-26T15:40:21: Server is running on http://localhost:3001
+2026-06-26T15:40:47: Server is running on http://localhost:3001
+2026-06-26T22:20:26: Server is running on http://localhost:3001

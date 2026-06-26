@@ -1,0 +1,16 @@
+{
+  "services": {
+    "code-mgmt": {
+      "port": 3008,
+      "cwd": "C:\\Web_Practice\\AG_Grid\\code_mgmt_v3",
+      "script": "code_mgmt_server_v1t.js",
+      "startedByManagerAt": "2026-06-26T14:26:15.270Z"
+    },
+    "server": {
+      "port": 3012,
+      "cwd": "C:\\Web_Practice\\Function\\!Practice\\progress\\progress_v2",
+      "script": "server.js",
+      "startedByManagerAt": "2026-06-26T15:32:48.428Z"
+    }
+  }
+}

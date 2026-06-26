@@ -9,6 +9,7 @@
     const newServiceScript = document.querySelector("#newServiceScript");
     const filesToggleButton = document.querySelector("#filesToggleButton");
     const eventsToggleButton = document.querySelector("#eventsToggleButton");
+    const stopManagedButton = document.querySelector("#stopManagedButton");
     const eventsPanel = document.querySelector("#eventsPanel");
     const eventsList = document.querySelector("#eventsList");
     const eventsCount = document.querySelector("#eventsCount");
@@ -18,6 +19,7 @@
     let pollTimer = null;
     let totalServiceCount = 0;
     let filesVisible = false;
+    let isRowDragging = false;
 
     function statusCell(params) {
       const value = params.value || "";
@@ -69,16 +71,76 @@
     function actionCell(params) {
       const name = params.data.name;
       const url = browserReachableUrl(params.data.healthUrl);
-      const disabled = params.data.isConfigured ? "" : "disabled";
+      const port = params.data.port;
+      const pm2Status = params.data.pm2Status;
+      const isHealthy = params.data.healthStatus === "healthy";
+      const isConfigured = Boolean(params.data.isConfigured);
+      const portControl = params.data.portControl || {};
+      const canKillPort = Boolean(portControl.canKill);
+      const killCommand = portControl.killCommand || "";
+      const isAccessDenied = portControl.reason === "access-denied" && killCommand;
       const missingFields = Array.isArray(params.data.missingFields) ? params.data.missingFields : [];
-      const title = params.data.isConfigured ? "" : `title="Missing ${missingFields.join(", ")}"`;
+      const title = isConfigured ? "" : `title="Missing ${escapeHtml(missingFields.join(", "))}"`;
+      const disabled = isConfigured ? "" : "disabled";
+      const buttons = [];
+      const button = (action, label, extra = "") => {
+        buttons.push(`<button class="action-pill action-${action}" data-action="${action}" data-name="${escapeHtml(name)}" data-port="${escapeHtml(port)}" ${extra}>${label}</button>`);
+      };
+      const copyKillButton = () => button(
+        "copy-kill-command",
+        "Copy Kill Command",
+        `data-command="${escapeHtml(killCommand)}" ${disabled} ${title}`
+      );
+
+      if (!isConfigured) {
+        button("delete", "Delete");
+        return `<div class="actions">${buttons.join("")}</div>`;
+      }
+
+      if (pm2Status === "orphan") {
+        if (isHealthy) {
+          button("open", "Open", `data-url="${escapeHtml(url)}" ${disabled} ${title}`);
+        }
+        if (canKillPort) {
+          button("adopt", "Adopt", `${disabled} ${title}`);
+          button("kill-port", "Kill Port", `${disabled} ${title}`);
+        } else if (isAccessDenied) {
+          copyKillButton();
+        }
+        return `<div class="actions">${buttons.join("")}</div>`;
+      }
+
+      if (pm2Status === "already-running" || pm2Status === "external") {
+        if (isHealthy) {
+          button("open", "Open", `data-url="${escapeHtml(url)}" ${disabled} ${title}`);
+          if (canKillPort) {
+            button("adopt", "Adopt", `${disabled} ${title}`);
+            button("kill-port", "Kill Port", `${disabled} ${title}`);
+          } else if (isAccessDenied) {
+            copyKillButton();
+          }
+        } else {
+          button("start", "Start", `${disabled} ${title}`);
+          button("delete", "Delete");
+        }
+        return `<div class="actions">${buttons.join("")}</div>`;
+      }
+
+      if (pm2Status === "online" || pm2Status === "launching") {
+        if (isHealthy) {
+          button("open", "Open", `data-url="${escapeHtml(url)}" ${disabled} ${title}`);
+          button("restart", "Restart", `${disabled} ${title}`);
+          button("stop", "Stop", `${disabled} ${title}`);
+        }
+        button("delete", "Delete");
+        return `<div class="actions">${buttons.join("")}</div>`;
+      }
+
+      button("start", "Start", `${disabled} ${title}`);
+      button("delete", "Delete");
       return `
         <div class="actions">
-          <button class="action-pill action-open" data-action="open" data-url="${url}" ${disabled} ${title}>Open</button>
-          <button class="action-pill action-start" data-action="start" data-name="${name}" ${disabled} ${title}>Start</button>
-          <button class="action-pill action-restart" data-action="restart" data-name="${name}" ${disabled} ${title}>Restart</button>
-          <button class="action-pill action-stop" data-action="stop" data-name="${name}" ${disabled} ${title}>Stop</button>
-          <button class="action-pill action-delete" data-action="delete" data-name="${name}">Delete</button>
+          ${buttons.join("")}
         </div>
       `;
     }
@@ -91,35 +153,54 @@
         resizable: true
       },
       columnDefs: [
-        { field: "title", headerName: "Service", minWidth: 190, pinned: "left", editable: true },
+        {
+          field: "title",
+          headerName: "Service",
+          width: 220, minWidth: 220,
+          pinned: "left",
+          editable: true,
+          cellClass: "service-cell",
+          rowDrag: true,
+          rowDragText: (params) => params.rowNode.data.title || params.rowNode.data.name
+        },
         {
           field: "port",
           headerName: "Port",
-          width: 95,
+          flex: 0.7,
+          minWidth: 85,
           editable: true,
           valueParser: (params) => Number(params.newValue)
         },
         { field: "cwd", headerName: "Folder", minWidth: 320, editable: true, hide: true },
         { field: "script", headerName: "Script", minWidth: 190, editable: true, hide: true },
         { field: "registeredAt", headerName: "Registered At", minWidth: 180, editable: false, hide: true, valueFormatter: formatDateTime },
-        { field: "pm2Status", headerName: "PM2", width: 125, cellRenderer: statusCell },
-        { field: "healthStatus", headerName: "Health", width: 125, cellRenderer: statusCell },
-        { field: "latencyMs", headerName: "Latency", width: 110, valueFormatter: (p) => p.value == null ? "" : `${p.value} ms` },
-        { field: "healthCode", headerName: "HTTP", width: 90 },
-        { field: "pid", headerName: "PID", width: 90 },
-        { field: "cpu", headerName: "CPU", width: 90, valueFormatter: (p) => p.value == null ? "" : `${p.value}%` },
-        { field: "memoryMb", headerName: "Memory", width: 110, valueFormatter: (p) => p.value == null ? "" : `${p.value} MB` },
-        { field: "restartCount", headerName: "Restarts", width: 110 },
-        { field: "uptimeMs", headerName: "Uptime", width: 110, valueFormatter: formatUptime },
-        { headerName: "Actions", width: 310, pinned: "right", sortable: false, filter: false, cellRenderer: actionCell }
+        { field: "pm2Status", headerName: "PM2", flex: 1.1, minWidth: 135, cellRenderer: statusCell },
+        { field: "healthStatus", headerName: "Health", flex: 0.9, minWidth: 115, cellRenderer: statusCell },
+        { field: "latencyMs", headerName: "Latency", flex: 0.8, minWidth: 95, valueFormatter: (p) => p.value == null ? "" : `${p.value} ms` },
+        { field: "healthCode", headerName: "HTTP", flex: 0.65, minWidth: 80 },
+        { field: "pid", headerName: "PID", flex: 0.65, minWidth: 80 },
+        { field: "cpu", headerName: "CPU", flex: 0.65, minWidth: 80, valueFormatter: (p) => p.value == null ? "" : `${p.value}%` },
+        { field: "memoryMb", headerName: "Memory", flex: 0.9, minWidth: 100, valueFormatter: (p) => p.value == null ? "" : `${p.value} MB` },
+        { field: "restartCount", headerName: "Restarts", flex: 0.85, minWidth: 100 },
+        { field: "uptimeMs", headerName: "Uptime", flex: 0.85, minWidth: 100, valueFormatter: formatUptime },
+        { headerName: "Actions", width: 260, minWidth: 260, maxWidth: 260, pinned: "right", sortable: false, filter: false, resizable: false, cellRenderer: actionCell }
       ],
       getRowId: (params) => params.data.name,
       animateRows: true,
+      rowDragManaged: true,
+      suppressMoveWhenRowDragging: false,
       singleClickEdit: true,
       stopEditingWhenCellsLoseFocus: true,
       onCellValueChanged: (params) => {
         if (!["title", "cwd", "script", "port"].includes(params.colDef.field)) return;
         saveServiceConfig(params);
+      },
+      onRowDragEnter: () => {
+        isRowDragging = true;
+      },
+      onRowDragEnd: () => {
+        isRowDragging = false;
+        saveServiceOrder();
       },
       onFilterChanged: updateGridStatusBar,
       onModelUpdated: updateGridStatusBar
@@ -153,7 +234,10 @@
       }
 
       pm2Notice.classList.add("show");
-      pm2Notice.textContent = `${pm2.error} After installing PM2, refresh this page.`;
+      const detail = Array.isArray(pm2.details) && pm2.details.length
+        ? ` Details: ${pm2.details[0].split(/\r?\n/)[0]}`
+        : "";
+      pm2Notice.textContent = `${pm2.error}${detail}`;
     }
 
     function renderServiceEvents(events) {
@@ -251,9 +335,10 @@
     }
 
     async function loadStatus() {
-      if (isBusy) return;
+      if (isBusy || isRowDragging) return;
       isBusy = true;
       refreshButton.disabled = true;
+      stopManagedButton.disabled = true;
 
       try {
         const data = await ServiceManagerApi.getStatus();
@@ -269,18 +354,32 @@
         pm2Notice.textContent = `Unable to load service status: ${error.message}`;
       } finally {
         refreshButton.disabled = false;
+        stopManagedButton.disabled = false;
         isBusy = false;
       }
     }
 
-    async function runAction(name, action) {
-      const confirmed = action === "stop" || action === "restart"
-        ? await Dialog.confirm(`${action.toUpperCase()} ${name}?`, {
-            confirmText: "OK",
-            cancelText: "Cancel",
-            danger: action === "stop"
-          })
-        : true;
+    async function runAction(name, action, port) {
+      let confirmed = true;
+      if (action === "stop" || action === "restart") {
+        confirmed = await Dialog.confirm(`${action.toUpperCase()} ${name}?`, {
+          confirmText: "OK",
+          cancelText: "Cancel",
+          danger: action === "stop"
+        });
+      } else if (action === "adopt") {
+        confirmed = await Dialog.confirm(`ADOPT ${name}? This will kill the current process on port ${port}, then restart it with PM2.`, {
+          confirmText: "Adopt",
+          cancelText: "Cancel",
+          danger: true
+        });
+      } else if (action === "kill-port") {
+        confirmed = await Dialog.confirm(`KILL PORT ${port} for ${name}? This force-stops the process currently listening on that port.`, {
+          confirmText: "Kill Port",
+          cancelText: "Cancel",
+          danger: true
+        });
+      }
       if (!confirmed) return;
 
       isBusy = true;
@@ -294,6 +393,57 @@
       } finally {
         isBusy = false;
         refreshButton.disabled = false;
+        await loadStatus();
+      }
+    }
+
+    async function copyText(value) {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(value);
+        return;
+      }
+
+      const input = document.createElement("textarea");
+      input.value = value;
+      input.setAttribute("readonly", "");
+      input.style.position = "fixed";
+      input.style.opacity = "0";
+      document.body.appendChild(input);
+      input.select();
+      document.execCommand("copy");
+      input.remove();
+    }
+
+    async function copyKillCommand(command) {
+      try {
+        await copyText(command);
+        await Dialog.alert(`Copied kill command:\n${command}\n\nRun it in an Administrator PowerShell, then refresh this page and press Start.`);
+      } catch (error) {
+        await Dialog.alert(`Unable to copy automatically. Run this in an Administrator PowerShell:\n${command}`);
+      }
+    }
+
+    async function stopManagedServices() {
+      const confirmed = await Dialog.confirm("Stop all services currently managed by PM2 and matched to this Service Manager config?", {
+        confirmText: "Stop PM2 Services",
+        cancelText: "Cancel",
+        danger: true
+      });
+      if (!confirmed) return;
+
+      isBusy = true;
+      refreshButton.disabled = true;
+      stopManagedButton.disabled = true;
+
+      try {
+        const result = await ServiceManagerApi.stopManagedServices();
+        await Dialog.alert(`Stopped ${result.stopped.length} PM2 service${result.stopped.length === 1 ? "" : "s"}. Skipped ${result.skipped.length}.`);
+      } catch (error) {
+        await Dialog.alert(error.message);
+      } finally {
+        refreshButton.disabled = false;
+        stopManagedButton.disabled = false;
+        isBusy = false;
         await loadStatus();
       }
     }
@@ -356,6 +506,44 @@
       }
     }
 
+    async function saveServiceOrder() {
+      const hasActiveFilter = typeof gridApi.isAnyFilterPresent === "function" && gridApi.isAnyFilterPresent();
+      const hasActiveSort = typeof gridApi.getColumnState === "function"
+        && gridApi.getColumnState().some((column) => Boolean(column.sort));
+
+      if (hasActiveFilter || hasActiveSort) {
+        await Dialog.alert("Please clear sorting and filters before reordering services.");
+        await loadStatus();
+        return;
+      }
+
+      const orderedNames = [];
+      gridApi.forEachNodeAfterFilterAndSort((node) => {
+        if (node.data && node.data.name) orderedNames.push(node.data.name);
+      });
+
+      if (orderedNames.length !== totalServiceCount) {
+        await Dialog.alert("Unable to save order because not all services are currently visible.");
+        await loadStatus();
+        return;
+      }
+
+      isBusy = true;
+      refreshButton.disabled = true;
+      stopManagedButton.disabled = true;
+
+      try {
+        await ServiceManagerApi.reorderServices(orderedNames);
+      } catch (error) {
+        await Dialog.alert(error.message);
+        await loadStatus();
+      } finally {
+        refreshButton.disabled = false;
+        stopManagedButton.disabled = false;
+        isBusy = false;
+      }
+    }
+
     gridElement.addEventListener("click", (event) => {
       const button = event.target.closest("button[data-action]");
       if (!button) return;
@@ -371,7 +559,12 @@
         return;
       }
 
-      runAction(button.dataset.name, button.dataset.action);
+      if (button.dataset.action === "copy-kill-command") {
+        copyKillCommand(button.dataset.command);
+        return;
+      }
+
+      runAction(button.dataset.name, button.dataset.action, button.dataset.port);
     });
 
     addServiceButton.addEventListener("click", () => {
@@ -394,6 +587,8 @@
         await loadServiceEvents();
       }
     });
+
+    stopManagedButton.addEventListener("click", stopManagedServices);
 
     refreshButton.addEventListener("click", loadStatus);
 

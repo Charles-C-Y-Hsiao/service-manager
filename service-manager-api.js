@@ -39,6 +39,18 @@
         method: "POST"
       });
     },
+    stopManagedServices() {
+      return requestJson("/api/services/stop-managed", {
+        method: "POST"
+      });
+    },
+    reorderServices(orderedNames) {
+      return requestJson("/api/services/reorder", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ orderedNames })
+      });
+    },
     deleteService(name) {
       return requestJson(`/api/services/${encodeURIComponent(name)}`, {
         method: "DELETE"

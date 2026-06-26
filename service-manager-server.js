@@ -11,9 +11,14 @@ config.services = Array.isArray(config.services) ? config.services : [];
 const app = express();
 const managerPort = config.manager.port || 3010;
 const pm2Candidates = config.manager.pm2Candidates || ["pm2.cmd", "pm2"];
-const pm2Home = config.manager.pm2Home || path.join(__dirname, ".pm2");
+const pm2Home = config.manager.pm2Home
+  ? path.resolve(__dirname, config.manager.pm2Home)
+  : path.join(__dirname, ".pm2");
+const statePath = path.join(__dirname, ".service-manager-state.json");
 const serviceEvents = [];
 const maxServiceEvents = config.manager.maxServiceEvents || 500;
+let managerState = readManagerState();
+const startupReachableServices = new Set();
 
 app.use(express.json());
 app.use(express.static(__dirname));
@@ -55,9 +60,27 @@ async function runPm2(args, options = {}) {
     }
   }
 
-  const unavailable = new Error("PM2 is not available. Install pm2 in C:\\Web_Practice or add pm2 to PATH.");
+  const unavailable = new Error(formatPm2UnavailableMessage(errors));
   unavailable.details = errors;
   throw unavailable;
+}
+
+function formatPm2UnavailableMessage(errors) {
+  const combined = errors.join("\n");
+
+  if (/connect EPERM .*\\\\\.\\pipe\\rpc\.sock/i.test(combined) || /connect EPERM .*rpc\.sock/i.test(combined)) {
+    return "PM2 is installed, but Service Manager cannot connect to the PM2 daemon pipe. This is usually a Windows permission or stale PM2 daemon issue.";
+  }
+
+  if (/EPERM/i.test(combined)) {
+    return "PM2 is installed, but Windows denied access while Service Manager was connecting to PM2.";
+  }
+
+  if (/file not found|ENOENT|not recognized|���O����/i.test(combined)) {
+    return "PM2 is not available. Install pm2 in C:\\Web_Practice or add pm2 to PATH.";
+  }
+
+  return "PM2 could not be started by Service Manager.";
 }
 
 async function getPm2List() {
@@ -115,16 +138,88 @@ function healthCheck(url) {
   });
 }
 
-function toServiceRow(service, processInfo, health) {
+function readManagerState() {
+  try {
+    const parsed = JSON.parse(fs.readFileSync(statePath, "utf8"));
+    return {
+      services: parsed && typeof parsed.services === "object" && parsed.services ? parsed.services : {}
+    };
+  } catch (_error) {
+    return { services: {} };
+  }
+}
+
+function writeManagerState() {
+  fs.writeFileSync(statePath, `${JSON.stringify(managerState, null, 2)}\n`, "utf8");
+}
+
+function serviceStateMatches(service, state) {
+  if (!state) return false;
+  return Number(state.port) === Number(service.port)
+    && String(state.cwd || "") === String(service.cwd || "")
+    && String(state.script || "") === String(service.script || "");
+}
+
+function rememberManagedService(service) {
+  managerState.services[service.name] = {
+    port: service.port,
+    cwd: service.cwd,
+    script: service.script,
+    startedByManagerAt: new Date().toISOString()
+  };
+  writeManagerState();
+}
+
+function forgetManagedService(serviceName) {
+  if (!managerState.services[serviceName]) return;
+  delete managerState.services[serviceName];
+  writeManagerState();
+}
+
+function delay(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+async function captureStartupReachableServices() {
+  const results = await Promise.all(config.services.map(async (service) => {
+    const validation = validateServiceConfig(service);
+    if (!validation.ok) return { service, health: { ok: false } };
+    return {
+      service,
+      health: await healthCheck(service.healthUrl || `http://localhost:${service.port}`)
+    };
+  }));
+
+  results
+    .filter(({ health }) => health.ok)
+    .forEach(({ service }) => startupReachableServices.add(service.name));
+}
+
+function getUnmanagedPm2Status(service, health) {
+  if (!health.ok) return "not-managed";
+
+  if (serviceStateMatches(service, managerState.services[service.name])) {
+    return "orphan";
+  }
+
+  if (startupReachableServices.has(service.name)) {
+    return "already-running";
+  }
+
+  return "external";
+}
+
+function toServiceRow(service, processInfo, health, portControl) {
   const pm2Env = processInfo ? processInfo.pm2_env || {} : {};
   const monit = processInfo ? processInfo.monit || {} : {};
   const validation = validateServiceConfig(service);
+  const pm2Status = pm2Env.status || getUnmanagedPm2Status(service, health);
 
   return {
     ...service,
     isConfigured: validation.ok,
     missingFields: validation.missing,
-    pm2Status: pm2Env.status || "not-managed",
+    pm2Status,
     pid: processInfo ? processInfo.pid : null,
     restartCount: pm2Env.restart_time || 0,
     uptimeMs: pm2Env.pm_uptime ? Date.now() - pm2Env.pm_uptime : null,
@@ -133,7 +228,8 @@ function toServiceRow(service, processInfo, health) {
     healthStatus: health.ok ? "healthy" : "offline",
     healthCode: health.statusCode,
     latencyMs: health.latencyMs,
-    healthError: health.error || null
+    healthError: health.error || null,
+    portControl
   };
 }
 
@@ -254,6 +350,193 @@ function processMatchesService(processInfo, service) {
   return expectedScript === actualScript && expectedCwd === actualCwd;
 }
 
+function localAddressPort(localAddress) {
+  const match = String(localAddress || "").match(/:(\d+)$/);
+  return match ? Number(match[1]) : null;
+}
+
+function buildKillCommand(pids) {
+  const safePids = pids
+    .map((pid) => Number(pid))
+    .filter((pid) => Number.isInteger(pid) && pid > 0);
+
+  if (!safePids.length) return "";
+  return `Stop-Process -Id ${safePids.join(",")} -Force`;
+}
+
+async function findListeningPidsByPort(port) {
+  const { stdout } = await execFileAsync("netstat", ["-ano"]);
+  const pids = new Set();
+
+  stdout.split(/\r?\n/).forEach((line) => {
+    const parts = line.trim().split(/\s+/);
+    if (parts[0] !== "TCP") return;
+    if (localAddressPort(parts[1]) !== Number(port)) return;
+    if (parts[3] !== "LISTENING") return;
+
+    const pid = Number(parts[4]);
+    if (Number.isInteger(pid) && pid > 0 && pid !== process.pid) {
+      pids.add(pid);
+    }
+  });
+
+  return Array.from(pids);
+}
+
+async function getPortControl(service) {
+  try {
+    const pids = await findListeningPidsByPort(service.port);
+    if (!pids.length) {
+      return { hasProcess: false, canKill: false, pids: [], reason: "no-listener", killCommand: "" };
+    }
+
+    const deniedPids = [];
+    for (const pid of pids) {
+      try {
+        await execFileAsync("tasklist", ["/FI", `PID eq ${pid}`, "/FO", "CSV"]);
+      } catch (_error) {
+        deniedPids.push(pid);
+      }
+    }
+
+    if (deniedPids.length) {
+      return {
+        hasProcess: true,
+        canKill: false,
+        pids,
+        reason: "access-denied",
+        killCommand: buildKillCommand(pids)
+      };
+    }
+
+    return { hasProcess: true, canKill: true, pids, reason: null, killCommand: buildKillCommand(pids) };
+  } catch (error) {
+    return {
+      hasProcess: false,
+      canKill: false,
+      pids: [],
+      reason: error.message,
+      killCommand: ""
+    };
+  }
+}
+
+async function killPortForService(service) {
+  const port = Number(service.port);
+  if (port === Number(managerPort)) {
+    const error = new Error(`Refusing to kill manager port ${managerPort}.`);
+    error.statusCode = 400;
+    throw error;
+  }
+
+  const pids = await findListeningPidsByPort(port);
+  if (!pids.length) {
+    const error = new Error(`No listening process found on port ${port}.`);
+    error.statusCode = 404;
+    throw error;
+  }
+
+  const killedPids = [];
+  const errors = [];
+
+  for (const pid of pids) {
+    try {
+      await execFileAsync("taskkill", ["/PID", String(pid), "/F"]);
+      killedPids.push(pid);
+    } catch (error) {
+      errors.push(`PID ${pid}: ${error.message}`);
+    }
+  }
+
+  if (errors.length) {
+    const error = new Error(`Unable to kill all processes on port ${port}.`);
+    error.details = errors;
+    error.statusCode = 500;
+    throw error;
+  }
+
+  return { port, killedPids };
+}
+
+async function waitForServiceOffline(service, attempts = 10) {
+  for (let index = 0; index < attempts; index += 1) {
+    const health = await healthCheck(service.healthUrl || `http://localhost:${service.port}`);
+    if (!health.ok) return true;
+    await delay(300);
+  }
+
+  return false;
+}
+
+async function startManagedService(service) {
+  const pm2 = await getPm2List();
+  const existingProcess = pickManagedProcess(pm2.processes, service.name);
+  if (existingProcess && processMatchesService(existingProcess, service)) {
+    await runPm2(["restart", service.name]);
+  } else {
+    if (existingProcess) {
+      await runPm2(["delete", service.name]);
+    }
+    await runPm2(["start", service.script, "--name", service.name, "--cwd", service.cwd, "--time"]);
+  }
+  rememberManagedService(service);
+}
+
+async function stopManagedServices() {
+  const pm2 = await getPm2List();
+  if (!pm2.available) {
+    const error = new Error(pm2.error || "PM2 is not available.");
+    error.details = pm2.details || [];
+    throw error;
+  }
+
+  const stopped = [];
+  const skipped = [];
+  const failed = [];
+
+  for (const service of config.services) {
+    const processInfo = pickManagedProcess(pm2.processes, service.name);
+    const status = processInfo && processInfo.pm2_env ? processInfo.pm2_env.status : null;
+
+    if (!processInfo) {
+      skipped.push({ service: service.name, reason: "not-in-pm2" });
+      continue;
+    }
+
+    if (!processMatchesService(processInfo, service)) {
+      skipped.push({ service: service.name, reason: "pm2-process-does-not-match-config" });
+      continue;
+    }
+
+    if (status === "stopped") {
+      skipped.push({ service: service.name, reason: "already-stopped" });
+      continue;
+    }
+
+    try {
+      await runPm2(["stop", service.name]);
+      forgetManagedService(service.name);
+      stopped.push({ service: service.name, previousStatus: status || "unknown" });
+    } catch (error) {
+      failed.push({
+        service: service.name,
+        error: error.message,
+        details: error.details || [error.stderr, error.stdout].filter(Boolean)
+      });
+    }
+  }
+
+  if (failed.length) {
+    const error = new Error(`Unable to stop ${failed.length} PM2 managed service${failed.length === 1 ? "" : "s"}.`);
+    error.details = failed;
+    error.stopped = stopped;
+    error.skipped = skipped;
+    throw error;
+  }
+
+  return { stopped, skipped };
+}
+
 function recordServiceEvent(event) {
   const normalized = {
     id: `${Date.now()}-${Math.random().toString(36).slice(2)}`,
@@ -301,7 +584,19 @@ app.get("/api/status", async (_request, response) => {
 
     return healthCheck(service.healthUrl || `http://localhost:${service.port}`);
   }));
-  const services = config.services.map((service, index) => toServiceRow(service, pickManagedProcess(pm2.processes, service.name), healthResults[index]));
+  const portControls = await Promise.all(config.services.map((service, index) => {
+    if (!healthResults[index].ok) {
+      return Promise.resolve({ hasProcess: false, canKill: false, pids: [], reason: "offline" });
+    }
+
+    return getPortControl(service);
+  }));
+  const services = config.services.map((service, index) => toServiceRow(
+    service,
+    pickManagedProcess(pm2.processes, service.name),
+    healthResults[index],
+    portControls[index]
+  ));
   const summary = {
     total: services.length,
     pm2Online: services.filter((service) => service.pm2Status === "online").length,
@@ -328,6 +623,48 @@ app.post("/api/service-events", (request, response) => {
   response.status(201).json({ ok: true, event });
 });
 
+app.post("/api/services/stop-managed", async (_request, response) => {
+  try {
+    const result = await stopManagedServices();
+    response.json({ ok: true, ...result });
+  } catch (error) {
+    response.status(500).json({
+      ok: false,
+      error: error.message,
+      details: error.details || [error.stderr, error.stdout].filter(Boolean),
+      stopped: error.stopped || [],
+      skipped: error.skipped || []
+    });
+  }
+});
+
+app.post("/api/services/reorder", (request, response) => {
+  const orderedNames = Array.isArray(request.body.orderedNames)
+    ? request.body.orderedNames.map((name) => String(name || "").trim()).filter(Boolean)
+    : [];
+  const currentNames = config.services.map((service) => service.name);
+  const currentNameSet = new Set(currentNames);
+  const orderedNameSet = new Set(orderedNames);
+
+  if (
+    orderedNames.length !== currentNames.length ||
+    orderedNameSet.size !== orderedNames.length ||
+    !currentNames.every((name) => orderedNameSet.has(name)) ||
+    !orderedNames.every((name) => currentNameSet.has(name))
+  ) {
+    response.status(400).json({
+      ok: false,
+      error: "Service order must include every configured service exactly once."
+    });
+    return;
+  }
+
+  const byName = new Map(config.services.map((service) => [service.name, service]));
+  config.services = orderedNames.map((name) => byName.get(name));
+  writeConfig();
+  response.json({ ok: true, orderedNames });
+});
+
 app.post("/api/services/:name/:action", async (request, response) => {
   const service = serviceByName(request.params.name);
   const action = request.params.action;
@@ -337,7 +674,7 @@ app.post("/api/services/:name/:action", async (request, response) => {
     return;
   }
 
-  if (!["start", "stop", "restart"].includes(action)) {
+  if (!["start", "stop", "restart", "adopt", "kill-port"].includes(action)) {
     response.status(400).json({ ok: false, error: `Unsupported action: ${action}` });
     return;
   }
@@ -355,23 +692,39 @@ app.post("/api/services/:name/:action", async (request, response) => {
 
   try {
     if (action === "start") {
-      const pm2 = await getPm2List();
-      const existingProcess = pickManagedProcess(pm2.processes, service.name);
-      if (existingProcess && processMatchesService(existingProcess, service)) {
-        await runPm2(["restart", service.name]);
-      } else {
-        if (existingProcess) {
-          await runPm2(["delete", service.name]);
-        }
-        await runPm2(["start", service.script, "--name", service.name, "--cwd", service.cwd, "--time"]);
+      await startManagedService(service);
+    } else if (action === "adopt") {
+      const health = await healthCheck(service.healthUrl || `http://localhost:${service.port}`);
+      if (!health.ok) {
+        response.status(409).json({
+          ok: false,
+          service: service.name,
+          action,
+          error: `Port ${service.port} is not currently healthy, so there is nothing to adopt.`
+        });
+        return;
       }
+
+      const killResult = await killPortForService(service);
+      await waitForServiceOffline(service);
+      await startManagedService(service);
+      response.json({ ok: true, service: service.name, action, killedPids: killResult.killedPids });
+      return;
+    } else if (action === "kill-port") {
+      const killResult = await killPortForService(service);
+      forgetManagedService(service.name);
+      response.json({ ok: true, service: service.name, action, killedPids: killResult.killedPids });
+      return;
     } else {
       await runPm2([action, service.name]);
+      if (action === "stop") {
+        forgetManagedService(service.name);
+      }
     }
 
     response.json({ ok: true, service: service.name, action });
   } catch (error) {
-    response.status(500).json({
+    response.status(error.statusCode || 500).json({
       ok: false,
       service: service.name,
       action,
@@ -410,6 +763,7 @@ app.patch("/api/services/:name/config", async (request, response) => {
     if (existingProcess) {
       await runPm2(["delete", service.name]);
     }
+    forgetManagedService(service.name);
 
     service.cwd = nextCwd;
     service.script = nextScript;
@@ -445,6 +799,7 @@ app.delete("/api/services/:name", async (request, response) => {
     }
 
     config.services = config.services.filter((item) => item.name !== service.name);
+    forgetManagedService(service.name);
     writeConfig();
     response.json({ ok: true, service: service.name });
   } catch (error) {
@@ -478,6 +833,12 @@ app.post("/api/services", async (request, response) => {
   response.status(201).json({ ok: true, service });
 });
 
-app.listen(managerPort, () => {
-  console.log(`Service Manager is running on http://localhost:${managerPort}`);
-});
+captureStartupReachableServices()
+  .catch((error) => {
+    console.warn(`Unable to capture startup service state: ${error.message}`);
+  })
+  .finally(() => {
+    app.listen(managerPort, () => {
+      console.log(`Service Manager is running on http://localhost:${managerPort}`);
+    });
+  });
