@@ -17794,3 +17794,1340 @@
     + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
  
 
+2026-06-27T08:24:58: PM2 log: ===============================================================================
+2026-06-27T08:24:58: PM2 log: --- New PM2 Daemon started ----------------------------------------------------
+2026-06-27T08:24:58: PM2 log: Time                 : Sat Jun 27 2026 08:24:58 GMT+0800 (台北標準時間)
+2026-06-27T08:24:58: PM2 log: PM2 version          : 7.0.1
+2026-06-27T08:24:58: PM2 log: Node.js version      : 20.15.1
+2026-06-27T08:24:58: PM2 log: Current arch         : x64
+2026-06-27T08:24:58: PM2 log: PM2 home             : C:\Web_Practice\0-bat\service-manager\service-manager-v2\.pm2
+2026-06-27T08:24:58: PM2 log: PM2 PID file         : C:\Web_Practice\0-bat\service-manager\service-manager-v2\.pm2\pm2.pid
+2026-06-27T08:24:58: PM2 log: RPC socket file      : \\.\pipe\rpc.sock
+2026-06-27T08:24:58: PM2 log: BUS socket file      : \\.\pipe\pub.sock
+2026-06-27T08:24:58: PM2 log: Application log path : C:\Web_Practice\0-bat\service-manager\service-manager-v2\.pm2\logs
+2026-06-27T08:24:58: PM2 log: Worker Interval      : 30000
+2026-06-27T08:24:58: PM2 log: Process dump file    : C:\Web_Practice\0-bat\service-manager\service-manager-v2\.pm2\dump.pm2
+2026-06-27T08:24:58: PM2 log: Concurrent actions   : 2
+2026-06-27T08:24:58: PM2 log: SIGTERM timeout      : 1600
+2026-06-27T08:24:58: PM2 log: Runtime Binary       : C:\Program Files\nodejs\node.exe
+2026-06-27T08:24:58: PM2 log: ===============================================================================
+2026-06-27T18:39:26: PM2 log: ===============================================================================
+2026-06-27T18:39:26: PM2 log: --- New PM2 Daemon started ----------------------------------------------------
+2026-06-27T18:39:26: PM2 log: Time                 : Sat Jun 27 2026 18:39:26 GMT+0800 (台北標準時間)
+2026-06-27T18:39:26: PM2 log: PM2 version          : 7.0.1
+2026-06-27T18:39:26: PM2 log: Node.js version      : 20.15.1
+2026-06-27T18:39:26: PM2 log: Current arch         : x64
+2026-06-27T18:39:26: PM2 log: PM2 home             : C:\Web_Practice\0-bat\service-manager\service-manager-v2\.pm2
+2026-06-27T18:39:26: PM2 log: PM2 PID file         : C:\Web_Practice\0-bat\service-manager\service-manager-v2\.pm2\pm2.pid
+2026-06-27T18:39:26: PM2 log: RPC socket file      : \\.\pipe\rpc.sock
+2026-06-27T18:39:26: PM2 log: BUS socket file      : \\.\pipe\pub.sock
+2026-06-27T18:39:26: PM2 log: Application log path : C:\Web_Practice\0-bat\service-manager\service-manager-v2\.pm2\logs
+2026-06-27T18:39:26: PM2 log: Worker Interval      : 30000
+2026-06-27T18:39:26: PM2 log: Process dump file    : C:\Web_Practice\0-bat\service-manager\service-manager-v2\.pm2\dump.pm2
+2026-06-27T18:39:26: PM2 log: Concurrent actions   : 2
+2026-06-27T18:39:26: PM2 log: SIGTERM timeout      : 1600
+2026-06-27T18:39:26: PM2 log: Runtime Binary       : C:\Program Files\nodejs\node.exe
+2026-06-27T18:39:26: PM2 log: ===============================================================================
+2026-06-28T08:45:27: PM2 log: ===============================================================================
+2026-06-28T08:45:27: PM2 log: --- New PM2 Daemon started ----------------------------------------------------
+2026-06-28T08:45:27: PM2 log: Time                 : Sun Jun 28 2026 08:45:27 GMT+0800 (台北標準時間)
+2026-06-28T08:45:27: PM2 log: PM2 version          : 7.0.1
+2026-06-28T08:45:27: PM2 log: Node.js version      : 20.15.1
+2026-06-28T08:45:27: PM2 log: Current arch         : x64
+2026-06-28T08:45:27: PM2 log: PM2 home             : C:\Web_Practice\0-bat\service-manager\service-manager-v2\.pm2
+2026-06-28T08:45:27: PM2 log: PM2 PID file         : C:\Web_Practice\0-bat\service-manager\service-manager-v2\.pm2\pm2.pid
+2026-06-28T08:45:27: PM2 log: RPC socket file      : \\.\pipe\rpc.sock
+2026-06-28T08:45:27: PM2 log: BUS socket file      : \\.\pipe\pub.sock
+2026-06-28T08:45:27: PM2 log: Application log path : C:\Web_Practice\0-bat\service-manager\service-manager-v2\.pm2\logs
+2026-06-28T08:45:27: PM2 log: Worker Interval      : 30000
+2026-06-28T08:45:27: PM2 log: Process dump file    : C:\Web_Practice\0-bat\service-manager\service-manager-v2\.pm2\dump.pm2
+2026-06-28T08:45:27: PM2 log: Concurrent actions   : 2
+2026-06-28T08:45:27: PM2 log: SIGTERM timeout      : 1600
+2026-06-28T08:45:27: PM2 log: Runtime Binary       : C:\Program Files\nodejs\node.exe
+2026-06-28T08:45:27: PM2 log: ===============================================================================
+2026-06-28T08:45:34: PM2 log: App [port-mgmt:0] starting in -fork mode-
+2026-06-28T08:45:34: PM2 log: App [port-mgmt:0] online
+2026-06-30T06:54:05: PM2 log: ===============================================================================
+2026-06-30T06:54:05: PM2 log: --- New PM2 Daemon started ----------------------------------------------------
+2026-06-30T06:54:05: PM2 log: Time                 : Tue Jun 30 2026 06:54:05 GMT+0800 (台北標準時間)
+2026-06-30T06:54:05: PM2 log: PM2 version          : 7.0.1
+2026-06-30T06:54:05: PM2 log: Node.js version      : 20.15.1
+2026-06-30T06:54:05: PM2 log: Current arch         : x64
+2026-06-30T06:54:05: PM2 log: PM2 home             : C:\Web_Practice\0-bat\service-manager\service-manager-v2\.pm2
+2026-06-30T06:54:05: PM2 log: PM2 PID file         : C:\Web_Practice\0-bat\service-manager\service-manager-v2\.pm2\pm2.pid
+2026-06-30T06:54:05: PM2 log: RPC socket file      : \\.\pipe\rpc.sock
+2026-06-30T06:54:05: PM2 log: BUS socket file      : \\.\pipe\pub.sock
+2026-06-30T06:54:05: PM2 log: Application log path : C:\Web_Practice\0-bat\service-manager\service-manager-v2\.pm2\logs
+2026-06-30T06:54:05: PM2 log: Worker Interval      : 30000
+2026-06-30T06:54:05: PM2 log: Process dump file    : C:\Web_Practice\0-bat\service-manager\service-manager-v2\.pm2\dump.pm2
+2026-06-30T06:54:05: PM2 log: Concurrent actions   : 2
+2026-06-30T06:54:05: PM2 log: SIGTERM timeout      : 1600
+2026-06-30T06:54:05: PM2 log: Runtime Binary       : C:\Program Files\nodejs\node.exe
+2026-06-30T06:54:05: PM2 log: ===============================================================================
+2026-06-30T07:00:18: PM2 log: ===============================================================================
+2026-06-30T07:00:18: PM2 log: --- New PM2 Daemon started ----------------------------------------------------
+2026-06-30T07:00:18: PM2 log: Time                 : Tue Jun 30 2026 07:00:18 GMT+0800 (台北標準時間)
+2026-06-30T07:00:18: PM2 log: PM2 version          : 7.0.1
+2026-06-30T07:00:18: PM2 log: Node.js version      : 20.15.1
+2026-06-30T07:00:18: PM2 log: Current arch         : x64
+2026-06-30T07:00:18: PM2 log: PM2 home             : C:\Web_Practice\0-bat\service-manager\service-manager-v2\.pm2
+2026-06-30T07:00:18: PM2 log: PM2 PID file         : C:\Web_Practice\0-bat\service-manager\service-manager-v2\.pm2\pm2.pid
+2026-06-30T07:00:18: PM2 log: RPC socket file      : \\.\pipe\rpc.sock
+2026-06-30T07:00:18: PM2 log: BUS socket file      : \\.\pipe\pub.sock
+2026-06-30T07:00:18: PM2 log: Application log path : C:\Web_Practice\0-bat\service-manager\service-manager-v2\.pm2\logs
+2026-06-30T07:00:18: PM2 log: Worker Interval      : 30000
+2026-06-30T07:00:18: PM2 log: Process dump file    : C:\Web_Practice\0-bat\service-manager\service-manager-v2\.pm2\dump.pm2
+2026-06-30T07:00:18: PM2 log: Concurrent actions   : 2
+2026-06-30T07:00:18: PM2 log: SIGTERM timeout      : 1600
+2026-06-30T07:00:18: PM2 log: Runtime Binary       : C:\Program Files\nodejs\node.exe
+2026-06-30T07:00:18: PM2 log: ===============================================================================
+2026-06-30T07:01:46: PM2 log: App [port-mgmt:0] starting in -fork mode-
+2026-06-30T07:01:46: PM2 log: App [port-mgmt:0] online
+2026-06-30T07:01:46: PM2 error: Error caught while calling pidusage
+2026-06-30T07:01:46: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=11236' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:01:47: PM2 error: Error caught while calling pidusage
+2026-06-30T07:01:47: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=11236' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:01:49: PM2 error: Error caught while calling pidusage
+2026-06-30T07:01:49: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=11236' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:01:49: PM2 error: Error caught while calling pidusage
+2026-06-30T07:01:49: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=11236' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:01:51: PM2 error: Error caught while calling pidusage
+2026-06-30T07:01:51: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=11236' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:01:54: PM2 error: Error caught while calling pidusage
+2026-06-30T07:01:54: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=11236' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:01:59: PM2 error: Error caught while calling pidusage
+2026-06-30T07:01:59: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=11236' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:02:05: PM2 error: Error caught while calling pidusage
+2026-06-30T07:02:05: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=11236' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:02:09: PM2 error: Error caught while calling pidusage
+2026-06-30T07:02:09: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=11236' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:02:14: PM2 error: Error caught while calling pidusage
+2026-06-30T07:02:14: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=11236' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:02:19: PM2 error: Error caught while calling pidusage
+2026-06-30T07:02:19: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=11236' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:02:19: PM2 error: Error caught while calling pidusage
+2026-06-30T07:02:19: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=11236' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:02:19: PM2 error: Error caught while calling pidusage
+2026-06-30T07:02:19: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=11236' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:02:24: PM2 error: Error caught while calling pidusage
+2026-06-30T07:02:24: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=11236' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:02:29: PM2 error: Error caught while calling pidusage
+2026-06-30T07:02:29: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=11236' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:02:34: PM2 error: Error caught while calling pidusage
+2026-06-30T07:02:34: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=11236' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:02:39: PM2 error: Error caught while calling pidusage
+2026-06-30T07:02:39: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=11236' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:02:44: PM2 error: Error caught while calling pidusage
+2026-06-30T07:02:44: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=11236' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:02:49: PM2 error: Error caught while calling pidusage
+2026-06-30T07:02:49: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=11236' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:02:49: PM2 error: Error caught while calling pidusage
+2026-06-30T07:02:49: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=11236' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:02:54: PM2 error: Error caught while calling pidusage
+2026-06-30T07:02:54: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=11236' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:02:59: PM2 error: Error caught while calling pidusage
+2026-06-30T07:02:59: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=11236' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:03:04: PM2 error: Error caught while calling pidusage
+2026-06-30T07:03:04: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=11236' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:03:09: PM2 error: Error caught while calling pidusage
+2026-06-30T07:03:09: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=11236' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:03:14: PM2 error: Error caught while calling pidusage
+2026-06-30T07:03:14: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=11236' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:03:19: PM2 error: Error caught while calling pidusage
+2026-06-30T07:03:19: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=11236' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:03:19: PM2 error: Error caught while calling pidusage
+2026-06-30T07:03:19: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=11236' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:03:24: PM2 error: Error caught while calling pidusage
+2026-06-30T07:03:24: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=11236' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:03:29: PM2 error: Error caught while calling pidusage
+2026-06-30T07:03:29: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=11236' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:03:34: PM2 error: Error caught while calling pidusage
+2026-06-30T07:03:34: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=11236' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:03:39: PM2 error: Error caught while calling pidusage
+2026-06-30T07:03:39: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=11236' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:03:44: PM2 error: Error caught while calling pidusage
+2026-06-30T07:03:44: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=11236' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:03:49: PM2 error: Error caught while calling pidusage
+2026-06-30T07:03:49: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=11236' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:03:49: PM2 error: Error caught while calling pidusage
+2026-06-30T07:03:49: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=11236' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:03:54: PM2 error: Error caught while calling pidusage
+2026-06-30T07:03:54: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=11236' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:03:59: PM2 error: Error caught while calling pidusage
+2026-06-30T07:03:59: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=11236' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:04:06: PM2 error: Error caught while calling pidusage
+2026-06-30T07:04:06: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=11236' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:04:10: PM2 error: Error caught while calling pidusage
+2026-06-30T07:04:10: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=11236' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:04:15: PM2 error: Error caught while calling pidusage
+2026-06-30T07:04:15: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=11236' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:04:19: PM2 error: Error caught while calling pidusage
+2026-06-30T07:04:19: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=11236' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:04:20: PM2 error: Error caught while calling pidusage
+2026-06-30T07:04:20: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=11236' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:04:24: PM2 error: Error caught while calling pidusage
+2026-06-30T07:04:24: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=11236' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:04:30: PM2 error: Error caught while calling pidusage
+2026-06-30T07:04:30: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=11236' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:04:35: PM2 error: Error caught while calling pidusage
+2026-06-30T07:04:35: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=11236' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:04:39: PM2 error: Error caught while calling pidusage
+2026-06-30T07:04:39: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=11236' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:04:44: PM2 error: Error caught while calling pidusage
+2026-06-30T07:04:44: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=11236' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:04:49: PM2 error: Error caught while calling pidusage
+2026-06-30T07:04:49: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=11236' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:04:49: PM2 error: Error caught while calling pidusage
+2026-06-30T07:04:49: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=11236' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:04:55: PM2 error: Error caught while calling pidusage
+2026-06-30T07:04:55: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=11236' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:05:00: PM2 error: Error caught while calling pidusage
+2026-06-30T07:05:00: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=11236' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:05:05: PM2 error: Error caught while calling pidusage
+2026-06-30T07:05:05: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=11236' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:05:09: PM2 error: Error caught while calling pidusage
+2026-06-30T07:05:09: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=11236' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:05:14: PM2 error: Error caught while calling pidusage
+2026-06-30T07:05:14: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=11236' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:05:19: PM2 error: Error caught while calling pidusage
+2026-06-30T07:05:19: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=11236' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:05:20: PM2 error: Error caught while calling pidusage
+2026-06-30T07:05:20: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=11236' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:05:24: PM2 error: Error caught while calling pidusage
+2026-06-30T07:05:24: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=11236' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:05:29: PM2 error: Error caught while calling pidusage
+2026-06-30T07:05:29: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=11236' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:05:34: PM2 error: Error caught while calling pidusage
+2026-06-30T07:05:34: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=11236' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:05:45: PM2 log: ===============================================================================
+2026-06-30T07:05:45: PM2 log: --- New PM2 Daemon started ----------------------------------------------------
+2026-06-30T07:05:45: PM2 log: Time                 : Tue Jun 30 2026 07:05:45 GMT+0800 (台北標準時間)
+2026-06-30T07:05:45: PM2 log: PM2 version          : 7.0.1
+2026-06-30T07:05:45: PM2 log: Node.js version      : 20.15.1
+2026-06-30T07:05:45: PM2 log: Current arch         : x64
+2026-06-30T07:05:45: PM2 log: PM2 home             : C:\Web_Practice\0-bat\service-manager\service-manager-v2\.pm2
+2026-06-30T07:05:45: PM2 log: PM2 PID file         : C:\Web_Practice\0-bat\service-manager\service-manager-v2\.pm2\pm2.pid
+2026-06-30T07:05:45: PM2 log: RPC socket file      : \\.\pipe\rpc.sock
+2026-06-30T07:05:45: PM2 log: BUS socket file      : \\.\pipe\pub.sock
+2026-06-30T07:05:45: PM2 log: Application log path : C:\Web_Practice\0-bat\service-manager\service-manager-v2\.pm2\logs
+2026-06-30T07:05:45: PM2 log: Worker Interval      : 30000
+2026-06-30T07:05:45: PM2 log: Process dump file    : C:\Web_Practice\0-bat\service-manager\service-manager-v2\.pm2\dump.pm2
+2026-06-30T07:05:45: PM2 log: Concurrent actions   : 2
+2026-06-30T07:05:45: PM2 log: SIGTERM timeout      : 1600
+2026-06-30T07:05:45: PM2 log: Runtime Binary       : C:\Program Files\nodejs\node.exe
+2026-06-30T07:05:45: PM2 log: ===============================================================================
+2026-06-30T07:06:41: PM2 log: App [port-mgmt:0] starting in -fork mode-
+2026-06-30T07:06:41: PM2 log: App [port-mgmt:0] online
+2026-06-30T07:06:41: PM2 error: Error caught while calling pidusage
+2026-06-30T07:06:41: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=8404' | select CreationDate,Ker ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:06:43: PM2 error: Error caught while calling pidusage
+2026-06-30T07:06:43: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=8404' | select CreationDate,Ker ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:06:45: PM2 error: Error caught while calling pidusage
+2026-06-30T07:06:45: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=8404' | select CreationDate,Ker ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:06:46: PM2 error: Error caught while calling pidusage
+2026-06-30T07:06:46: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=8404' | select CreationDate,Ker ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:06:49: PM2 error: Error caught while calling pidusage
+2026-06-30T07:06:49: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=8404' | select CreationDate,Ker ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:06:54: PM2 error: Error caught while calling pidusage
+2026-06-30T07:06:54: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=8404' | select CreationDate,Ker ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:06:59: PM2 error: Error caught while calling pidusage
+2026-06-30T07:06:59: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=8404' | select CreationDate,Ker ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:06:59: PM2 error: Error caught while calling pidusage
+2026-06-30T07:06:59: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=8404' | select CreationDate,Ker ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:07:02: PM2 error: Error caught while calling pidusage
+2026-06-30T07:07:02: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=8404' | select CreationDate,Ker ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:07:04: PM2 error: Error caught while calling pidusage
+2026-06-30T07:07:04: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=8404' | select CreationDate,Ker ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:07:09: PM2 error: Error caught while calling pidusage
+2026-06-30T07:07:09: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=8404' | select CreationDate,Ker ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:07:16: PM2 error: Error caught while calling pidusage
+2026-06-30T07:07:16: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=8404' | select CreationDate,Ker ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:07:25: PM2 error: Error caught while calling pidusage
+2026-06-30T07:07:25: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=8404' | select CreationDate,Ker ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:07:28: PM2 error: Error caught while calling pidusage
+2026-06-30T07:07:28: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=8404' | select CreationDate,Ker ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:07:30: PM2 error: Error caught while calling pidusage
+2026-06-30T07:07:30: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=8404' | select CreationDate,Ker ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:07:35: PM2 error: Error caught while calling pidusage
+2026-06-30T07:07:35: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=8404' | select CreationDate,Ker ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:07:40: PM2 error: Error caught while calling pidusage
+2026-06-30T07:07:40: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=8404' | select CreationDate,Ker ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:07:45: PM2 error: Error caught while calling pidusage
+2026-06-30T07:07:45: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=8404' | select CreationDate,Ker ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:07:46: PM2 error: Error caught while calling pidusage
+2026-06-30T07:07:46: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=8404' | select CreationDate,Ker ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:07:50: PM2 error: Error caught while calling pidusage
+2026-06-30T07:07:50: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=8404' | select CreationDate,Ker ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:07:55: PM2 error: Error caught while calling pidusage
+2026-06-30T07:07:55: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=8404' | select CreationDate,Ker ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:08:00: PM2 error: Error caught while calling pidusage
+2026-06-30T07:08:00: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=8404' | select CreationDate,Ker ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:08:05: PM2 error: Error caught while calling pidusage
+2026-06-30T07:08:05: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=8404' | select CreationDate,Ker ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:08:10: PM2 error: Error caught while calling pidusage
+2026-06-30T07:08:10: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=8404' | select CreationDate,Ker ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:08:15: PM2 error: Error caught while calling pidusage
+2026-06-30T07:08:15: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=8404' | select CreationDate,Ker ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:08:16: PM2 error: Error caught while calling pidusage
+2026-06-30T07:08:16: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=8404' | select CreationDate,Ker ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:08:20: PM2 error: Error caught while calling pidusage
+2026-06-30T07:08:20: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=8404' | select CreationDate,Ker ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:08:25: PM2 error: Error caught while calling pidusage
+2026-06-30T07:08:25: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=8404' | select CreationDate,Ker ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:08:30: PM2 error: Error caught while calling pidusage
+2026-06-30T07:08:30: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=8404' | select CreationDate,Ker ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:08:35: PM2 error: Error caught while calling pidusage
+2026-06-30T07:08:35: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=8404' | select CreationDate,Ker ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:08:40: PM2 error: Error caught while calling pidusage
+2026-06-30T07:08:40: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=8404' | select CreationDate,Ker ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:08:45: PM2 error: Error caught while calling pidusage
+2026-06-30T07:08:45: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=8404' | select CreationDate,Ker ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:08:46: PM2 error: Error caught while calling pidusage
+2026-06-30T07:08:46: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=8404' | select CreationDate,Ker ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:08:50: PM2 error: Error caught while calling pidusage
+2026-06-30T07:08:50: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=8404' | select CreationDate,Ker ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:08:55: PM2 error: Error caught while calling pidusage
+2026-06-30T07:08:55: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=8404' | select CreationDate,Ker ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:09:00: PM2 error: Error caught while calling pidusage
+2026-06-30T07:09:00: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=8404' | select CreationDate,Ker ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:09:05: PM2 error: Error caught while calling pidusage
+2026-06-30T07:09:05: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=8404' | select CreationDate,Ker ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:09:10: PM2 error: Error caught while calling pidusage
+2026-06-30T07:09:10: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=8404' | select CreationDate,Ker ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:09:15: PM2 error: Error caught while calling pidusage
+2026-06-30T07:09:15: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=8404' | select CreationDate,Ker ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:09:16: PM2 error: Error caught while calling pidusage
+2026-06-30T07:09:16: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=8404' | select CreationDate,Ker ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:09:18: PM2 error: Error caught while calling pidusage
+2026-06-30T07:09:18: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=8404' | select CreationDate,Ker ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:09:18: PM2 log: Stopping app:port-mgmt id:0
+2026-06-30T07:09:19: PM2 log: pid=8404 msg=failed to kill - retrying in 100ms
+2026-06-30T07:09:19: PM2 log: pid=8404 msg=failed to kill - retrying in 100ms
+2026-06-30T07:09:19: PM2 log: pid=8404 msg=failed to kill - retrying in 100ms
+2026-06-30T07:09:19: PM2 log: pid=8404 msg=failed to kill - retrying in 100ms
+2026-06-30T07:09:19: PM2 log: pid=8404 msg=failed to kill - retrying in 100ms
+2026-06-30T07:09:19: PM2 log: pid=8404 msg=failed to kill - retrying in 100ms
+2026-06-30T07:09:19: PM2 log: pid=8404 msg=failed to kill - retrying in 100ms
+2026-06-30T07:09:19: PM2 log: pid=8404 msg=failed to kill - retrying in 100ms
+2026-06-30T07:09:19: PM2 log: pid=8404 msg=failed to kill - retrying in 100ms
+2026-06-30T07:09:20: PM2 log: pid=8404 msg=failed to kill - retrying in 100ms
+2026-06-30T07:09:20: PM2 log: pid=8404 msg=failed to kill - retrying in 100ms
+2026-06-30T07:09:20: PM2 log: pid=8404 msg=failed to kill - retrying in 100ms
+2026-06-30T07:09:20: PM2 log: pid=8404 msg=failed to kill - retrying in 100ms
+2026-06-30T07:09:20: PM2 log: pid=8404 msg=failed to kill - retrying in 100ms
+2026-06-30T07:09:20: PM2 log: pid=8404 msg=failed to kill - retrying in 100ms
+2026-06-30T07:09:20: PM2 log: Process with pid 8404 still alive after 1600ms, sending SIGKILL to 1 remaining pids...
+2026-06-30T07:09:20: PM2 log: App [port-mgmt:0] exited with code [1] via signal [SIGINT]
+2026-06-30T07:09:20: PM2 log: pid=8404 msg=process tree killed (1 pids)
+2026-06-30T07:10:55: PM2 log: ===============================================================================
+2026-06-30T07:10:55: PM2 log: --- New PM2 Daemon started ----------------------------------------------------
+2026-06-30T07:10:55: PM2 log: Time                 : Tue Jun 30 2026 07:10:55 GMT+0800 (台北標準時間)
+2026-06-30T07:10:55: PM2 log: PM2 version          : 7.0.1
+2026-06-30T07:10:55: PM2 log: Node.js version      : 20.15.1
+2026-06-30T07:10:55: PM2 log: Current arch         : x64
+2026-06-30T07:10:55: PM2 log: PM2 home             : C:\Web_Practice\0-bat\service-manager\service-manager-v2\.pm2
+2026-06-30T07:10:55: PM2 log: PM2 PID file         : C:\Web_Practice\0-bat\service-manager\service-manager-v2\.pm2\pm2.pid
+2026-06-30T07:10:55: PM2 log: RPC socket file      : \\.\pipe\rpc.sock
+2026-06-30T07:10:55: PM2 log: BUS socket file      : \\.\pipe\pub.sock
+2026-06-30T07:10:55: PM2 log: Application log path : C:\Web_Practice\0-bat\service-manager\service-manager-v2\.pm2\logs
+2026-06-30T07:10:55: PM2 log: Worker Interval      : 30000
+2026-06-30T07:10:55: PM2 log: Process dump file    : C:\Web_Practice\0-bat\service-manager\service-manager-v2\.pm2\dump.pm2
+2026-06-30T07:10:55: PM2 log: Concurrent actions   : 2
+2026-06-30T07:10:55: PM2 log: SIGTERM timeout      : 1600
+2026-06-30T07:10:55: PM2 log: Runtime Binary       : C:\Program Files\nodejs\node.exe
+2026-06-30T07:10:55: PM2 log: ===============================================================================
+2026-06-30T07:11:29: PM2 log: App [port-mgmt:0] starting in -fork mode-
+2026-06-30T07:11:29: PM2 log: App [port-mgmt:0] online
+2026-06-30T07:11:29: PM2 error: Error caught while calling pidusage
+2026-06-30T07:11:29: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=23988' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:11:30: PM2 error: Error caught while calling pidusage
+2026-06-30T07:11:30: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=23988' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:11:32: PM2 error: Error caught while calling pidusage
+2026-06-30T07:11:32: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=23988' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:11:47: PM2 error: Error caught while calling pidusage
+2026-06-30T07:11:47: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=23988' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:11:50: PM2 error: Error caught while calling pidusage
+2026-06-30T07:11:50: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=23988' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:11:52: PM2 error: Error caught while calling pidusage
+2026-06-30T07:11:52: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=23988' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:11:56: PM2 error: Error caught while calling pidusage
+2026-06-30T07:11:56: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=23988' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:11:57: PM2 error: Error caught while calling pidusage
+2026-06-30T07:11:57: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=23988' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:12:02: PM2 error: Error caught while calling pidusage
+2026-06-30T07:12:02: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=23988' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:12:07: PM2 error: Error caught while calling pidusage
+2026-06-30T07:12:07: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=23988' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:12:12: PM2 error: Error caught while calling pidusage
+2026-06-30T07:12:12: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=23988' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:12:17: PM2 error: Error caught while calling pidusage
+2026-06-30T07:12:17: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=23988' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:12:22: PM2 error: Error caught while calling pidusage
+2026-06-30T07:12:22: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=23988' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:12:26: PM2 error: Error caught while calling pidusage
+2026-06-30T07:12:26: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=23988' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:12:27: PM2 error: Error caught while calling pidusage
+2026-06-30T07:12:27: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=23988' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:12:28: PM2 error: Error caught while calling pidusage
+2026-06-30T07:12:28: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=23988' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:12:30: PM2 error: Error caught while calling pidusage
+2026-06-30T07:12:30: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=23988' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:12:30: PM2 log: App [server:1] starting in -fork mode-
+2026-06-30T07:12:30: PM2 log: App [server:1] online
+2026-06-30T07:12:30: PM2 error: Error caught while calling pidusage
+2026-06-30T07:12:30: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=23988 or ProcessId=24392' | sel ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:12:31: PM2 error: Error caught while calling pidusage
+2026-06-30T07:12:31: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=23988 or ProcessId=24392' | sel ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:12:33: PM2 error: Error caught while calling pidusage
+2026-06-30T07:12:33: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=23988 or ProcessId=24392' | sel ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:12:35: PM2 error: Error caught while calling pidusage
+2026-06-30T07:12:35: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=23988 or ProcessId=24392' | sel ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:12:37: PM2 error: Error caught while calling pidusage
+2026-06-30T07:12:37: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=23988 or ProcessId=24392' | sel ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:12:42: PM2 error: Error caught while calling pidusage
+2026-06-30T07:12:42: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=23988 or ProcessId=24392' | sel ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:12:45: PM2 error: Error caught while calling pidusage
+2026-06-30T07:12:45: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=23988 or ProcessId=24392' | sel ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:12:45: PM2 log: Stopping app:server id:1
+2026-06-30T07:12:45: PM2 log: pid=24392 msg=failed to kill - retrying in 100ms
+2026-06-30T07:12:45: PM2 log: pid=24392 msg=failed to kill - retrying in 100ms
+2026-06-30T07:12:46: PM2 log: pid=24392 msg=failed to kill - retrying in 100ms
+2026-06-30T07:12:46: PM2 log: pid=24392 msg=failed to kill - retrying in 100ms
+2026-06-30T07:12:46: PM2 log: pid=24392 msg=failed to kill - retrying in 100ms
+2026-06-30T07:12:46: PM2 log: pid=24392 msg=failed to kill - retrying in 100ms
+2026-06-30T07:12:46: PM2 log: pid=24392 msg=failed to kill - retrying in 100ms
+2026-06-30T07:12:46: PM2 log: pid=24392 msg=failed to kill - retrying in 100ms
+2026-06-30T07:12:46: PM2 log: pid=24392 msg=failed to kill - retrying in 100ms
+2026-06-30T07:12:46: PM2 log: pid=24392 msg=failed to kill - retrying in 100ms
+2026-06-30T07:12:46: PM2 log: pid=24392 msg=failed to kill - retrying in 100ms
+2026-06-30T07:12:47: PM2 log: pid=24392 msg=failed to kill - retrying in 100ms
+2026-06-30T07:12:47: PM2 log: pid=24392 msg=failed to kill - retrying in 100ms
+2026-06-30T07:12:47: PM2 log: pid=24392 msg=failed to kill - retrying in 100ms
+2026-06-30T07:12:47: PM2 log: pid=24392 msg=failed to kill - retrying in 100ms
+2026-06-30T07:12:47: PM2 log: Process with pid 24392 still alive after 1600ms, sending SIGKILL to 1 remaining pids...
+2026-06-30T07:12:47: PM2 log: App [server:1] exited with code [1] via signal [SIGINT]
+2026-06-30T07:12:47: PM2 log: pid=24392 msg=process tree killed (1 pids)
+2026-06-30T07:12:48: PM2 error: Error caught while calling pidusage
+2026-06-30T07:12:48: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=23988' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:12:49: PM2 error: Error caught while calling pidusage
+2026-06-30T07:12:49: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=23988' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:12:53: PM2 error: Error caught while calling pidusage
+2026-06-30T07:12:53: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=23988' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:12:56: PM2 error: Error caught while calling pidusage
+2026-06-30T07:12:56: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=23988' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:12:58: PM2 error: Error caught while calling pidusage
+2026-06-30T07:12:58: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=23988' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:13:03: PM2 error: Error caught while calling pidusage
+2026-06-30T07:13:03: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=23988' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+
+2026-06-30T07:13:08: PM2 error: Error caught while calling pidusage
+2026-06-30T07:13:08: PM2 error: Error: gwmi : �ڵ��s�� 
+��� �u��:1 �r��:1
++ gwmi win32_process -Filter 'ProcessId=23988' | select CreationDate,Ke ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-WmiObject]�AManagementException
+    + FullyQualifiedErrorId : GetWMIManagementException,Microsoft.PowerShell.Commands.GetWmiObjectCommand
+ 
+

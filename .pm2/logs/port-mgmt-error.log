@@ -25954,3 +25954,15 @@
 2026-06-26T15:33:15:   syscall: 'open',
 2026-06-26T15:33:15:   path: 'C:\\Web_Practice\\AG_Grid\\port_mgmt\\port_mgmt_v1\\data.json'
 2026-06-26T15:33:15: }
+2026-06-30T07:07:19: Error writing JSON: [Error: EPERM: operation not permitted, open 'C:\Web_Practice\AG_Grid\port_mgmt\port_mgmt_v1\data.json'] {
+2026-06-30T07:07:19:   errno: -4048,
+2026-06-30T07:07:19:   code: 'EPERM',
+2026-06-30T07:07:19:   syscall: 'open',
+2026-06-30T07:07:19:   path: 'C:\\Web_Practice\\AG_Grid\\port_mgmt\\port_mgmt_v1\\data.json'
+2026-06-30T07:07:19: }
+2026-06-30T07:11:41: Error writing JSON: [Error: EPERM: operation not permitted, open 'C:\Web_Practice\AG_Grid\port_mgmt\port_mgmt_v1\data.json'] {
+2026-06-30T07:11:41:   errno: -4048,
+2026-06-30T07:11:41:   code: 'EPERM',
+2026-06-30T07:11:41:   syscall: 'open',
+2026-06-30T07:11:41:   path: 'C:\\Web_Practice\\AG_Grid\\port_mgmt\\port_mgmt_v1\\data.json'
+2026-06-30T07:11:41: }

@@ -15,6 +15,7 @@ const pm2Home = config.manager.pm2Home
   ? path.resolve(__dirname, config.manager.pm2Home)
   : path.join(__dirname, ".pm2");
 const statePath = path.join(__dirname, ".service-manager-state.json");
+const pm2LogsPath = path.join(pm2Home, "logs");
 const serviceEvents = [];
 const maxServiceEvents = config.manager.maxServiceEvents || 500;
 let managerState = readManagerState();
@@ -178,6 +179,120 @@ function forgetManagedService(serviceName) {
 
 function delay(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function assertPathInside(parentPath, targetPath) {
+  const relative = path.relative(parentPath, targetPath);
+  return relative && !relative.startsWith("..") && !path.isAbsolute(relative);
+}
+
+function readLogFileSync(filePath, maxBytes = 10 * 1024 * 1024) {
+  if (!fs.existsSync(filePath)) {
+    return { exists: false, path: filePath, size: 0, content: "" };
+  }
+
+  const stats = fs.statSync(filePath);
+  const size = stats.size;
+  const bytesToRead = Math.min(size, maxBytes);
+  const buffer = Buffer.alloc(bytesToRead);
+  const fd = fs.openSync(filePath, "r");
+
+  try {
+    fs.readSync(fd, buffer, 0, bytesToRead, Math.max(0, size - bytesToRead));
+  } finally {
+    fs.closeSync(fd);
+  }
+
+  return {
+    exists: true,
+    path: filePath,
+    size,
+    truncated: size > maxBytes,
+    content: buffer.toString("utf8")
+  };
+}
+
+function logTimestamp(value) {
+  const match = String(value || "").match(/^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2})/);
+  return match ? match[1] : "";
+}
+
+function logEntryTime(entry) {
+  const timestamp = logTimestamp(entry);
+  if (!timestamp) return null;
+  const date = new Date(timestamp);
+  return Number.isNaN(date.getTime()) ? null : date;
+}
+
+function newestFirstLogContent(content, options = {}) {
+  const lines = String(content || "").split(/\r?\n/);
+  const groups = [];
+
+  for (const line of lines) {
+    if (!line && !groups.length) continue;
+
+    const timestamp = logTimestamp(line);
+    const latestGroup = groups[groups.length - 1];
+
+    if (timestamp && latestGroup && latestGroup.timestamp === timestamp) {
+      latestGroup.lines.push(line);
+    } else if (timestamp) {
+      groups.push({ timestamp, lines: [line] });
+    } else if (latestGroup) {
+      latestGroup.lines.push(line);
+    } else {
+      groups.push({ timestamp: "", lines: [line] });
+    }
+  }
+
+  const cutoff = options.days ? Date.now() - options.days * 24 * 60 * 60 * 1000 : null;
+  const filtered = cutoff
+    ? groups.filter((group) => {
+        const date = group.timestamp ? new Date(group.timestamp) : logEntryTime(group.lines[0]);
+        return date ? date.getTime() >= cutoff : true;
+      })
+    : groups;
+
+  return filtered
+    .reverse()
+    .map((group) => group.lines.join("\n"))
+    .join("\n");
+}
+
+function readServiceLog(filePath, options = {}) {
+  const maxBytes = options.all ? 10 * 1024 * 1024 : 2 * 1024 * 1024;
+  const log = readLogFileSync(filePath, maxBytes);
+
+  if (!log.exists) return log;
+
+  const days = options.all ? null : 7;
+  return {
+    ...log,
+    mode: options.all ? "all" : "last-7-days",
+    newestFirst: true,
+    filteredDays: days,
+    content: newestFirstLogContent(log.content, { days })
+  };
+}
+
+function defaultPm2LogPath(service, type) {
+  return path.join(pm2LogsPath, `${service.name}-${type}.log`);
+}
+
+function processLogPath(processInfo, type) {
+  const env = processInfo ? processInfo.pm2_env || {} : {};
+  return type === "out" ? env.pm_out_log_path : env.pm_err_log_path;
+}
+
+function safeLogPath(service, processInfo, type) {
+  const candidate = processLogPath(processInfo, type) || defaultPm2LogPath(service, type);
+  const resolved = path.resolve(candidate);
+
+  if (!assertPathInside(pm2LogsPath, resolved)) {
+    return defaultPm2LogPath(service, type);
+  }
+
+  return resolved;
 }
 
 async function captureStartupReachableServices() {
@@ -663,6 +778,42 @@ app.post("/api/services/reorder", (request, response) => {
   config.services = orderedNames.map((name) => byName.get(name));
   writeConfig();
   response.json({ ok: true, orderedNames });
+});
+
+app.get("/api/services/:name/logs", async (request, response) => {
+  const service = serviceByName(request.params.name);
+
+  if (!service) {
+    response.status(404).json({ ok: false, error: `Unknown service: ${request.params.name}` });
+    return;
+  }
+
+  try {
+    const pm2 = await getPm2List();
+    const processInfo = pickManagedProcess(pm2.processes, service.name);
+    const showAll = request.query.range === "all";
+    const outPath = safeLogPath(service, processInfo, "out");
+    const errorPath = safeLogPath(service, processInfo, "error");
+
+    response.json({
+      ok: true,
+      service: service.name,
+      title: service.title || service.name,
+      range: showAll ? "all" : "last-7-days",
+      pm2Available: pm2.available,
+      pm2Error: pm2.available ? null : pm2.error,
+      logsRoot: pm2LogsPath,
+      out: readServiceLog(outPath, { all: showAll }),
+      error: readServiceLog(errorPath, { all: showAll })
+    });
+  } catch (error) {
+    response.status(500).json({
+      ok: false,
+      service: service.name,
+      error: error.message,
+      details: error.details || [error.stderr, error.stdout].filter(Boolean)
+    });
+  }
 });
 
 app.post("/api/services/:name/:action", async (request, response) => {

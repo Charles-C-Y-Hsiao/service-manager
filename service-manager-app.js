@@ -15,11 +15,23 @@
     const eventsCount = document.querySelector("#eventsCount");
     const refreshButton = document.querySelector("#refreshButton");
     const pm2Notice = document.querySelector("#pm2Notice");
+    const logsBackdrop = document.querySelector("#logsBackdrop");
+    const logsTitle = document.querySelector("#logsTitle");
+    const logsSubtitle = document.querySelector("#logsSubtitle");
+    const logsOutPath = document.querySelector("#logsOutPath");
+    const logsErrorPath = document.querySelector("#logsErrorPath");
+    const logsOutContent = document.querySelector("#logsOutContent");
+    const logsErrorContent = document.querySelector("#logsErrorContent");
+    const logsRangeButton = document.querySelector("#logsRangeButton");
+    const logsRefreshButton = document.querySelector("#logsRefreshButton");
+    const logsCloseButton = document.querySelector("#logsCloseButton");
     let isBusy = false;
     let pollTimer = null;
     let totalServiceCount = 0;
     let filesVisible = false;
     let isRowDragging = false;
+    let activeLogsServiceName = "";
+    let logsRange = "last-7-days";
 
     function statusCell(params) {
       const value = params.value || "";
@@ -132,6 +144,14 @@
           button("restart", "Restart", `${disabled} ${title}`);
           button("stop", "Stop", `${disabled} ${title}`);
         }
+        button("logs", "Logs", `${disabled} ${title}`);
+        button("delete", "Delete");
+        return `<div class="actions">${buttons.join("")}</div>`;
+      }
+
+      if (pm2Status === "stopped") {
+        button("start", "Start", `${disabled} ${title}`);
+        button("logs", "Logs", `${disabled} ${title}`);
         button("delete", "Delete");
         return `<div class="actions">${buttons.join("")}</div>`;
       }
@@ -183,7 +203,7 @@
         { field: "memoryMb", headerName: "Memory", flex: 0.9, minWidth: 100, valueFormatter: (p) => p.value == null ? "" : `${p.value} MB` },
         { field: "restartCount", headerName: "Restarts", flex: 0.85, minWidth: 100 },
         { field: "uptimeMs", headerName: "Uptime", flex: 0.85, minWidth: 100, valueFormatter: formatUptime },
-        { headerName: "Actions", width: 260, minWidth: 260, maxWidth: 260, pinned: "right", sortable: false, filter: false, resizable: false, cellRenderer: actionCell }
+        { headerName: "Actions", width: 340, minWidth: 320, maxWidth: 380, pinned: "right", sortable: false, filter: false, resizable: false, cellRenderer: actionCell }
       ],
       getRowId: (params) => params.data.name,
       animateRows: true,
@@ -448,6 +468,63 @@
       }
     }
 
+    function formatLog(log, label) {
+      if (!log || !log.exists) return `${label} log file does not exist yet.`;
+      const prefix = log.truncated
+        ? `[File is ${Math.round(log.size / 1024)}KB; showing newest entries from the readable portion]\n\n`
+        : "";
+      return `${prefix}${log.content || `${label} log is empty.`}`;
+    }
+
+    function renderServiceLogs(data) {
+      logsTitle.textContent = `${data.title || data.service} Logs`;
+      const rangeText = data.range === "all" ? "All log entries" : "Last 7 days, newest first";
+      logsSubtitle.textContent = data.pm2Available
+        ? `${rangeText} · Reading from ${data.logsRoot}`
+        : `${rangeText} · PM2 unavailable: ${data.pm2Error || "unable to resolve live PM2 paths"}`;
+      logsRangeButton.textContent = data.range === "all" ? "Show Last 7 Days" : "Show All";
+      logsOutPath.textContent = data.out && data.out.path ? data.out.path : "";
+      logsErrorPath.textContent = data.error && data.error.path ? data.error.path : "";
+      logsOutContent.textContent = formatLog(data.out, "OUT");
+      logsErrorContent.textContent = formatLog(data.error, "ERROR");
+      logsOutContent.scrollTop = 0;
+      logsErrorContent.scrollTop = 0;
+    }
+
+    async function loadServiceLogs(name) {
+      logsRangeButton.disabled = true;
+      logsRefreshButton.disabled = true;
+      logsOutContent.textContent = "Loading OUT log...";
+      logsErrorContent.textContent = "Loading ERROR log...";
+
+      try {
+        const data = await ServiceManagerApi.getServiceLogs(name, { range: logsRange });
+        renderServiceLogs(data);
+      } catch (error) {
+        logsTitle.textContent = "Service Logs";
+        logsSubtitle.textContent = "";
+        logsOutPath.textContent = "";
+        logsErrorPath.textContent = "";
+        logsOutContent.textContent = `Unable to load logs: ${error.message}`;
+        logsErrorContent.textContent = `Unable to load logs: ${error.message}`;
+      } finally {
+        logsRangeButton.disabled = false;
+        logsRefreshButton.disabled = false;
+      }
+    }
+
+    async function showServiceLogs(name) {
+      activeLogsServiceName = name;
+      logsRange = "last-7-days";
+      logsBackdrop.hidden = false;
+      await loadServiceLogs(name);
+    }
+
+    function closeServiceLogs() {
+      activeLogsServiceName = "";
+      logsBackdrop.hidden = true;
+    }
+
     async function deleteService(name) {
       const confirmed = await Dialog.confirm(`DELETE ${name}? This removes it from service-manager.config.json and PM2.`, {
         confirmText: "OK",
@@ -564,6 +641,11 @@
         return;
       }
 
+      if (button.dataset.action === "logs") {
+        showServiceLogs(button.dataset.name);
+        return;
+      }
+
       runAction(button.dataset.name, button.dataset.action, button.dataset.port);
     });
 
@@ -591,6 +673,25 @@
     stopManagedButton.addEventListener("click", stopManagedServices);
 
     refreshButton.addEventListener("click", loadStatus);
+
+    logsRefreshButton.addEventListener("click", () => {
+      if (activeLogsServiceName) loadServiceLogs(activeLogsServiceName);
+    });
+
+    logsRangeButton.addEventListener("click", () => {
+      logsRange = logsRange === "all" ? "last-7-days" : "all";
+      if (activeLogsServiceName) loadServiceLogs(activeLogsServiceName);
+    });
+
+    logsCloseButton.addEventListener("click", closeServiceLogs);
+
+    logsBackdrop.addEventListener("click", (event) => {
+      if (event.target === logsBackdrop) closeServiceLogs();
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !logsBackdrop.hidden) closeServiceLogs();
+    });
 
     ServiceManagerApi.getConfig()
       .then((data) => {

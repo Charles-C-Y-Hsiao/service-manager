@@ -20,6 +20,10 @@
     getServiceEvents() {
       return requestJson("/api/service-events");
     },
+    getServiceLogs(name, options = {}) {
+      const range = options.range === "all" ? "?range=all" : "";
+      return requestJson(`/api/services/${encodeURIComponent(name)}/logs${range}`);
+    },
     addService(payload) {
       return requestJson("/api/services", {
         method: "POST",

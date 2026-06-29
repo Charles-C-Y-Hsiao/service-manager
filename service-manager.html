@@ -80,6 +80,38 @@
     <div class="grid-statusbar" id="gridStatusBar">
       <span><strong>total:</strong> 0 services, 0 of 0</span>
     </div>
+
+    <section class="logs-backdrop" id="logsBackdrop" hidden>
+      <div class="logs-panel" role="dialog" aria-modal="true" aria-labelledby="logsTitle">
+        <div class="logs-header">
+          <div>
+            <h2 id="logsTitle">Service Logs</h2>
+            <div class="logs-subtitle" id="logsSubtitle"></div>
+          </div>
+          <div class="logs-actions">
+            <button id="logsRangeButton">Show All</button>
+            <button id="logsRefreshButton">Refresh Logs</button>
+            <button id="logsCloseButton">Close</button>
+          </div>
+        </div>
+        <div class="logs-body">
+          <article class="log-box log-box-out">
+            <div class="log-title">
+              <span>OUT</span>
+              <small id="logsOutPath"></small>
+            </div>
+            <pre id="logsOutContent"></pre>
+          </article>
+          <article class="log-box log-box-error">
+            <div class="log-title">
+              <span>ERROR</span>
+              <small id="logsErrorPath"></small>
+            </div>
+            <pre id="logsErrorContent"></pre>
+          </article>
+        </div>
+      </div>
+    </section>
     
   </main>
 

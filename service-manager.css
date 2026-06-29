@@ -430,9 +430,139 @@
       color: #334155;
     }
 
+    .action-logs {
+      background: #f0fdf4;
+      color: var(--green);
+    }
+
     .action-delete {
       background: #fef2f2;
       color: var(--red);
+    }
+
+    .logs-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: rgba(15, 23, 42, 0.48);
+    }
+
+    .logs-backdrop[hidden] {
+      display: none;
+    }
+
+    .logs-panel {
+      width: min(1180px, calc(100vw - 48px));
+      height: min(720px, calc(100vh - 48px));
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      box-shadow: 0 24px 80px rgba(15, 23, 42, 0.28);
+    }
+
+    .logs-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex: 0 0 auto;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      background: #f8fafc;
+    }
+
+    .logs-header h2 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .logs-subtitle {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .logs-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .logs-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      flex: 1 1 auto;
+      min-height: 0;
+      padding: 12px;
+      background: #f1f5f9;
+    }
+
+    .log-box {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fff;
+    }
+
+    .log-title {
+      display: grid;
+      gap: 4px;
+      flex: 0 0 auto;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .log-title small {
+      overflow: hidden;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 500;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .log-box pre {
+      flex: 1 1 auto;
+      min-height: 0;
+      margin: 0;
+      padding: 12px;
+      overflow: auto;
+      font: 12px/1.5 Consolas, "Courier New", monospace;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .log-box-out .log-title {
+      color: var(--green);
+      background: #f0fdf4;
+    }
+
+    .log-box-out pre {
+      color: #14532d;
+      background: #fbfefc;
+    }
+
+    .log-box-error .log-title {
+      color: var(--red);
+      background: #fef2f2;
+    }
+
+    .log-box-error pre {
+      color: #7f1d1d;
+      background: #fffafa;
     }
 
     @media (max-width: 900px) {
@@ -455,6 +585,20 @@
       }
 
       .add-service-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .logs-panel {
+        width: calc(100vw - 20px);
+        height: calc(100vh - 20px);
+      }
+
+      .logs-header {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .logs-body {
         grid-template-columns: 1fr;
       }
 

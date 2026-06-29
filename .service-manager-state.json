@@ -6,11 +6,11 @@
       "script": "code_mgmt_server_v1t.js",
       "startedByManagerAt": "2026-06-26T14:26:15.270Z"
     },
-    "server": {
-      "port": 3012,
-      "cwd": "C:\\Web_Practice\\Function\\!Practice\\progress\\progress_v2",
-      "script": "server.js",
-      "startedByManagerAt": "2026-06-26T15:32:48.428Z"
+    "port-mgmt": {
+      "port": 3001,
+      "cwd": "C:\\Web_Practice\\AG_Grid\\port_mgmt\\port_mgmt_v1",
+      "script": "port_mgmt_server.js",
+      "startedByManagerAt": "2026-06-29T23:11:29.782Z"
     }
   }
 }
