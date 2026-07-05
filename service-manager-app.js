@@ -1,6 +1,7 @@
 ﻿    const gridElement = document.querySelector("#serviceGrid");
     const gridStatusBar = document.querySelector("#gridStatusBar");
     const addServiceButton = document.querySelector("#addServiceButton");
+    const startSelectedButton = document.querySelector("#startSelectedButton");
     const addServicePanel = document.querySelector("#addServicePanel");
     const saveServiceButton = document.querySelector("#saveServiceButton");
     const cancelServiceButton = document.querySelector("#cancelServiceButton");
@@ -10,6 +11,13 @@
     const filesToggleButton = document.querySelector("#filesToggleButton");
     const eventsToggleButton = document.querySelector("#eventsToggleButton");
     const stopManagedButton = document.querySelector("#stopManagedButton");
+    const processGuideButton = document.querySelector("#processGuideButton");
+    const processGuideBackdrop = document.querySelector("#processGuideBackdrop");
+    const processGuideCloseButton = document.querySelector("#processGuideCloseButton");
+    const processGuidePort = document.querySelector("#processGuidePort");
+    const processGuidePid = document.querySelector("#processGuidePid");
+    const processGuideServiceName = document.querySelector("#processGuideServiceName");
+    const processGuideCommands = document.querySelector("#processGuideCommands");
     const eventsPanel = document.querySelector("#eventsPanel");
     const eventsList = document.querySelector("#eventsList");
     const eventsCount = document.querySelector("#eventsCount");
@@ -25,13 +33,30 @@
     const logsRangeButton = document.querySelector("#logsRangeButton");
     const logsRefreshButton = document.querySelector("#logsRefreshButton");
     const logsCloseButton = document.querySelector("#logsCloseButton");
+    const settingsButton = document.querySelector("#settingsButton");
     let isBusy = false;
     let pollTimer = null;
     let totalServiceCount = 0;
     let filesVisible = false;
     let isRowDragging = false;
+    let isRestoringSelection = false;
     let activeLogsServiceName = "";
     let logsRange = "last-7-days";
+    let settingsModeEnabled = true;
+    let selectedServiceNames = new Set();
+
+    async function loadSelectedServiceNames() {
+      const data = await ServiceManagerApi.getSelectedServices();
+      selectedServiceNames = new Set(Array.isArray(data.selectedServices) ? data.selectedServices : []);
+      updateStartSelectedButtonState();
+    }
+
+    function saveSelectedServiceNames() {
+      return ServiceManagerApi.updateSelectedServices([...selectedServiceNames])
+        .catch((error) => {
+          console.error("Unable to save selected services", error);
+        });
+    }
 
     function statusCell(params) {
       const value = params.value || "";
@@ -174,39 +199,56 @@
       },
       columnDefs: [
         {
+          colId: "selected",
+          headerName: "",
+          width: 48,
+          minWidth: 48,
+          maxWidth: 48,
+          pinned: "left",
+          lockPinned: true,
+          checkboxSelection: true,
+          headerCheckboxSelection: true,
+          sortable: false,
+          filter: false,
+          resizable: false,
+          suppressMovable: true
+        },
+        {
           field: "title",
           headerName: "Service",
           width: 220, minWidth: 220,
           pinned: "left",
           editable: true,
           cellClass: "service-cell",
-          rowDrag: true,
+          rowDrag: () => settingsModeEnabled,
           rowDragText: (params) => params.rowNode.data.title || params.rowNode.data.name
         },
         {
           field: "port",
           headerName: "Port",
           flex: 0.7,
-          minWidth: 85,
+          minWidth: 95,
           editable: true,
           valueParser: (params) => Number(params.newValue)
         },
         { field: "cwd", headerName: "Folder", minWidth: 320, editable: true, hide: true },
         { field: "script", headerName: "Script", minWidth: 190, editable: true, hide: true },
         { field: "registeredAt", headerName: "Registered At", minWidth: 180, editable: false, hide: true, valueFormatter: formatDateTime },
-        { field: "pm2Status", headerName: "PM2", flex: 1.1, minWidth: 135, cellRenderer: statusCell },
-        { field: "healthStatus", headerName: "Health", flex: 0.9, minWidth: 115, cellRenderer: statusCell },
-        { field: "latencyMs", headerName: "Latency", flex: 0.8, minWidth: 95, valueFormatter: (p) => p.value == null ? "" : `${p.value} ms` },
-        { field: "healthCode", headerName: "HTTP", flex: 0.65, minWidth: 80 },
-        { field: "pid", headerName: "PID", flex: 0.65, minWidth: 80 },
-        { field: "cpu", headerName: "CPU", flex: 0.65, minWidth: 80, valueFormatter: (p) => p.value == null ? "" : `${p.value}%` },
-        { field: "memoryMb", headerName: "Memory", flex: 0.9, minWidth: 100, valueFormatter: (p) => p.value == null ? "" : `${p.value} MB` },
-        { field: "restartCount", headerName: "Restarts", flex: 0.85, minWidth: 100 },
-        { field: "uptimeMs", headerName: "Uptime", flex: 0.85, minWidth: 100, valueFormatter: formatUptime },
+        { field: "pm2Status", headerName: "PM2", flex: 1.1, minWidth: 160, cellRenderer: statusCell },
+        { field: "healthStatus", headerName: "Health", flex: 0.9, minWidth: 130, cellRenderer: statusCell },
+        { field: "latencyMs", headerName: "Latency", flex: 0.8, minWidth: 115, valueFormatter: (p) => p.value == null ? "" : `${p.value} ms` },
+        { field: "healthCode", headerName: "HTTP", flex: 0.65, minWidth: 95 },
+        { field: "pid", headerName: "PID", flex: 0.65, minWidth: 90 },
+        { field: "cpu", headerName: "CPU", flex: 0.65, minWidth: 90, valueFormatter: (p) => p.value == null ? "" : `${p.value}%` },
+        { field: "memoryMb", headerName: "Memory", flex: 0.9, minWidth: 120, valueFormatter: (p) => p.value == null ? "" : `${p.value} MB` },
+        { field: "restartCount", headerName: "Restarts", flex: 0.85, minWidth: 115 },
+        { field: "uptimeMs", headerName: "Uptime", flex: 0.85, minWidth: 110, valueFormatter: formatUptime },
         { headerName: "Actions", width: 340, minWidth: 320, maxWidth: 380, pinned: "right", sortable: false, filter: false, resizable: false, cellRenderer: actionCell }
       ],
       getRowId: (params) => params.data.name,
       animateRows: true,
+      rowSelection: "multiple",
+      suppressRowClickSelection: true,
       rowDragManaged: true,
       suppressMoveWhenRowDragging: false,
       singleClickEdit: true,
@@ -223,7 +265,8 @@
         saveServiceOrder();
       },
       onFilterChanged: updateGridStatusBar,
-      onModelUpdated: updateGridStatusBar
+      onModelUpdated: updateGridStatusBar,
+      onSelectionChanged: syncSelectedServicesFromGrid
     };
 
     const gridApi = agGrid.createGrid(gridElement, gridOptions);
@@ -244,6 +287,47 @@
       const visible = gridApi.getDisplayedRowCount ? gridApi.getDisplayedRowCount() : 0;
       const serviceWord = totalServiceCount === 1 ? "service" : "services";
       gridStatusBar.innerHTML = `<span><strong>total:</strong> ${totalServiceCount} ${serviceWord}, ${visible} of ${totalServiceCount}</span>`;
+    }
+
+    function updateStartSelectedButtonState() {
+      const count = selectedServiceNames.size;
+      startSelectedButton.disabled = isBusy || count === 0;
+      startSelectedButton.textContent = count > 0 ? `Start Selected (${count})` : "Start Selected";
+    }
+
+    function syncSelectedServicesFromGrid() {
+      if (isRestoringSelection) return;
+
+      selectedServiceNames = new Set(
+        gridApi.getSelectedRows()
+          .map((service) => service.name)
+          .filter(Boolean)
+      );
+      saveSelectedServiceNames();
+      updateStartSelectedButtonState();
+    }
+
+    function restoreSelectedServices() {
+      const availableServiceNames = new Set();
+      isRestoringSelection = true;
+
+      gridApi.forEachNode((node) => {
+        const name = node.data && node.data.name;
+        if (!name) return;
+        availableServiceNames.add(name);
+        node.setSelected(selectedServiceNames.has(name));
+      });
+
+      const prunedSelectedServiceNames = new Set(
+        [...selectedServiceNames].filter((name) => availableServiceNames.has(name))
+      );
+      const removedStaleSelection = prunedSelectedServiceNames.size !== selectedServiceNames.size;
+      selectedServiceNames = prunedSelectedServiceNames;
+      if (removedStaleSelection) {
+        saveSelectedServiceNames();
+      }
+      isRestoringSelection = false;
+      updateStartSelectedButtonState();
     }
 
     function renderPm2Notice(pm2) {
@@ -316,6 +400,30 @@
       }
     }
 
+    function setSettingsModeEnabled(enabled) {
+      settingsModeEnabled = enabled;
+      addServiceButton.hidden = !enabled;
+      startSelectedButton.hidden = !enabled;
+      refreshButton.hidden = !enabled;
+      processGuideButton.hidden = !enabled;
+      gridElement.classList.toggle("settings-mode-off", !enabled);
+      if (gridApi && gridApi.setColumnsVisible) {
+        gridApi.setColumnsVisible(["selected"], enabled);
+      } else if (gridApi && gridApi.setColumnVisible) {
+        gridApi.setColumnVisible("selected", enabled);
+      }
+      settingsButton.classList.toggle("active", enabled);
+      settingsButton.setAttribute("aria-pressed", enabled ? "true" : "false");
+      settingsButton.title = enabled ? "Disable settings mode" : "Enable settings mode";
+      settingsButton.setAttribute("aria-label", enabled ? "Disable settings mode" : "Enable settings mode");
+      if (gridApi && gridApi.refreshCells) {
+        gridApi.refreshCells({ columns: ["title"], force: true });
+      }
+      if (!enabled) {
+        setAddServicePanelVisible(false);
+      }
+    }
+
     function getNewServicePayload() {
       return {
         port: Number(newServicePort.value),
@@ -357,6 +465,7 @@
     async function loadStatus() {
       if (isBusy || isRowDragging) return;
       isBusy = true;
+      updateStartSelectedButtonState();
       refreshButton.disabled = true;
       stopManagedButton.disabled = true;
 
@@ -364,6 +473,7 @@
         const data = await ServiceManagerApi.getStatus();
         totalServiceCount = data.services.length;
         gridApi.setGridOption("rowData", data.services);
+        restoreSelectedServices();
         updateGridStatusBar();
         renderSummary(data.summary);
         renderPm2Notice(data.pm2);
@@ -376,6 +486,7 @@
         refreshButton.disabled = false;
         stopManagedButton.disabled = false;
         isBusy = false;
+        updateStartSelectedButtonState();
       }
     }
 
@@ -443,6 +554,89 @@
       }
     }
 
+    function getProcessGuideValues() {
+      return {
+        port: String(processGuidePort.value || "").trim() || "3012",
+        pid: String(processGuidePid.value || "").trim() || "PID_NUMBER",
+        serviceName: String(processGuideServiceName.value || "").trim() || "server"
+      };
+    }
+
+    function getProcessGuideCommands() {
+      const { port, pid, serviceName } = getProcessGuideValues();
+      const pm2Home = "C:\\Web_Practice\\0-bat\\service-manager\\service-manager-v2\\.pm2";
+      const pm2Command = "C:\\Web_Practice\\node_modules\\.bin\\pm2.cmd";
+
+      return [
+        {
+          title: "1. 查出正在監聽 Port 的 PID",
+          description: "看哪個 process 正在 Listen 這個 port；LISTENING 那列最後一欄就是 PID。",
+          command: `netstat -ano | findstr :${port}`
+        },
+        {
+          title: "2. 查 PID 的啟動來源",
+          description: "確認它是 node、PM2、bat、排程，或其它父程序拉起來的。",
+          command: `Get-CimInstance Win32_Process -Filter "ProcessId=${pid}" | Select-Object ProcessId, ParentProcessId, CommandLine`
+        },
+        {
+          title: "3. 強制關閉 PID",
+          description: "確認 PID 是目標服務後再執行；關閉後只剩 TIME_WAIT 代表服務已停。",
+          command: `taskkill /PID ${pid} /F`
+        },
+        {
+          title: "4. 再次確認 Port 是否關閉",
+          description: "沒有 LISTENING 就是已關閉；TIME_WAIT 可以忽略，會自行消失。",
+          command: `netstat -ano | findstr :${port}`
+        },
+        {
+          title: "5. 查看 Service Manager 的 PM2 清單",
+          description: "指定 Service Manager 的 PM2_HOME，避免查到另一套 PM2。",
+          command: `$env:PM2_HOME="${pm2Home}"\n${pm2Command} list`
+        },
+        {
+          title: "6. 從 Service Manager PM2 移除服務並保存",
+          description: "如果服務還在這套 PM2 清單中，用 delete 移除，再 save 保存清單。",
+          command: `$env:PM2_HOME="${pm2Home}"\n${pm2Command} delete ${serviceName}\n${pm2Command} save`
+        }
+      ];
+    }
+
+    function renderProcessGuideCommands() {
+      processGuideCommands.innerHTML = getProcessGuideCommands().map((item, index) => `
+        <article class="command-card">
+          <div class="command-card-header">
+            <div>
+              <h3>${escapeHtml(item.title)}</h3>
+              <p>${escapeHtml(item.description)}</p>
+            </div>
+            <button class="command-copy" data-command-index="${index}">Copy</button>
+          </div>
+          <pre>${escapeHtml(item.command)}</pre>
+        </article>
+      `).join("");
+    }
+
+    function getFirstSelectedService() {
+      const selectedRows = gridApi.getSelectedRows();
+      if (selectedRows.length) return selectedRows[0];
+      return null;
+    }
+
+    function openProcessGuide() {
+      const service = getFirstSelectedService();
+      if (service) {
+        processGuidePort.value = service.port || "";
+        processGuideServiceName.value = service.name || "";
+      }
+      renderProcessGuideCommands();
+      processGuideBackdrop.hidden = false;
+      processGuidePort.focus();
+    }
+
+    function closeProcessGuide() {
+      processGuideBackdrop.hidden = true;
+    }
+
     async function stopManagedServices() {
       const confirmed = await Dialog.confirm("Stop all services currently managed by PM2 and matched to this Service Manager config?", {
         confirmText: "Stop PM2 Services",
@@ -465,6 +659,68 @@
         stopManagedButton.disabled = false;
         isBusy = false;
         await loadStatus();
+      }
+    }
+
+    function canStartService(service) {
+      if (!service || !service.isConfigured) return false;
+      if (service.pm2Status === "online" || service.pm2Status === "launching" || service.pm2Status === "orphan") return false;
+      if ((service.pm2Status === "already-running" || service.pm2Status === "external") && service.healthStatus === "healthy") return false;
+      return true;
+    }
+
+    async function startSelectedServices() {
+      const selectedServices = gridApi.getSelectedRows();
+      if (!selectedServices.length) {
+        await Dialog.alert("Select one or more services first.");
+        return;
+      }
+
+      selectedServiceNames = new Set(
+        selectedServices.map((service) => service.name).filter(Boolean)
+      );
+      saveSelectedServiceNames();
+
+      const startableServices = selectedServices.filter(canStartService);
+      const skippedServices = selectedServices.filter((service) => !canStartService(service));
+
+      if (!startableServices.length) {
+        await Dialog.alert("No selected services can be started.");
+        return;
+      }
+
+      isBusy = true;
+      refreshButton.disabled = true;
+      stopManagedButton.disabled = true;
+      updateStartSelectedButtonState();
+      startSelectedButton.textContent = `Starting ${startableServices.length}...`;
+
+      const started = [];
+      const failures = [];
+      try {
+        for (const service of startableServices) {
+          try {
+            await ServiceManagerApi.runServiceAction(service.name, "start");
+            started.push(service.name);
+          } catch (error) {
+            failures.push(`${service.name}: ${error.message}`);
+          }
+        }
+      } finally {
+        refreshButton.disabled = false;
+        stopManagedButton.disabled = false;
+        isBusy = false;
+        await loadStatus();
+      }
+
+      const skippedText = skippedServices.length
+        ? `\nSkipped ${skippedServices.length} unconfigured service${skippedServices.length === 1 ? "" : "s"}.`
+        : "";
+
+      if (failures.length) {
+        await Dialog.alert(`Started ${started.length} selected service${started.length === 1 ? "" : "s"}.${skippedText}\n\nCould not start:\n${failures.join("\n")}`);
+      } else {
+        await Dialog.alert(`Started ${started.length} selected service${started.length === 1 ? "" : "s"}.${skippedText}`);
       }
     }
 
@@ -653,6 +909,35 @@
       setAddServicePanelVisible(addServicePanel.hidden);
     });
 
+    startSelectedButton.addEventListener("click", startSelectedServices);
+
+    processGuideButton.addEventListener("click", openProcessGuide);
+
+    processGuideCloseButton.addEventListener("click", closeProcessGuide);
+
+    [processGuidePort, processGuidePid, processGuideServiceName].forEach((input) => {
+      input.addEventListener("input", renderProcessGuideCommands);
+    });
+
+    processGuideCommands.addEventListener("click", async (event) => {
+      const button = event.target.closest("button[data-command-index]");
+      if (!button) return;
+      const command = getProcessGuideCommands()[Number(button.dataset.commandIndex)].command;
+      try {
+        await copyText(command);
+        button.textContent = "Copied";
+        window.setTimeout(() => {
+          button.textContent = "Copy";
+        }, 1200);
+      } catch (error) {
+        await Dialog.alert(`Unable to copy command:\n${command}`);
+      }
+    });
+
+    settingsButton.addEventListener("click", () => {
+      setSettingsModeEnabled(!settingsModeEnabled);
+    });
+
     saveServiceButton.addEventListener("click", addService);
 
     cancelServiceButton.addEventListener("click", () => {
@@ -689,13 +974,19 @@
       if (event.target === logsBackdrop) closeServiceLogs();
     });
 
+    processGuideBackdrop.addEventListener("click", (event) => {
+      if (event.target === processGuideBackdrop) closeProcessGuide();
+    });
+
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && !logsBackdrop.hidden) closeServiceLogs();
+      if (event.key === "Escape" && !processGuideBackdrop.hidden) closeProcessGuide();
     });
 
     ServiceManagerApi.getConfig()
-      .then((data) => {
-        loadStatus();
+      .then(async (data) => {
+        await loadSelectedServiceNames();
+        await loadStatus();
         pollTimer = window.setInterval(loadStatus, data.manager.pollIntervalMs || 5000);
       })
       .catch(loadStatus);

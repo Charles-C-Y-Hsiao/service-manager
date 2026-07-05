@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Service Manager</title>
   <link rel="stylesheet" href="dialog.css">
+  <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/3.0.0/uicons-regular-chubby/css/uicons-regular-chubby.css">
   <!-- Includes all JS & CSS for the JavaScript Data Grid -->
   <script src="https://cdn.jsdelivr.net/npm/ag-grid-community/dist/ag-grid-community.min.js"></script>
   <link rel="stylesheet" href="service-manager.css">
@@ -18,10 +19,17 @@
       </div>
       <div class="toolbar">
         <button id="addServiceButton">Add Service</button>
+        <button id="startSelectedButton">Start Selected</button>
         <button id="eventsToggleButton">Events</button>
         <button id="filesToggleButton">Show Files</button>
         <button class="danger" id="stopManagedButton">Stop PM2 Services</button>
         <button class="primary" id="refreshButton">Refresh</button>
+        <button class="icon-button" id="processGuideButton" title="Process close commands" aria-label="Process close commands">
+          <i class="fi fi-rc-book-user" aria-hidden="true"></i>
+        </button>
+        <button class="icon-button active" id="settingsButton" title="Disable settings mode" aria-label="Disable settings mode" aria-pressed="true">
+          <i class="fi fi-rc-settings-sliders" aria-hidden="true"></i>
+        </button>
       </div>
     </div>
 
@@ -110,6 +118,33 @@
             <pre id="logsErrorContent"></pre>
           </article>
         </div>
+      </div>
+    </section>
+
+    <section class="command-backdrop" id="processGuideBackdrop" hidden>
+      <div class="command-panel" role="dialog" aria-modal="true" aria-labelledby="processGuideTitle">
+        <div class="command-header">
+          <div>
+            <h2 id="processGuideTitle">Close Process Commands</h2>
+            <div class="command-subtitle">PowerShell commands for an already-running service.</div>
+          </div>
+          <button id="processGuideCloseButton">Close</button>
+        </div>
+        <div class="command-controls">
+          <label>
+            <span>Port</span>
+            <input id="processGuidePort" type="number" min="1" max="65535" placeholder="3012">
+          </label>
+          <label>
+            <span>PID</span>
+            <input id="processGuidePid" type="number" min="1" placeholder="9100">
+          </label>
+          <label>
+            <span>PM2 service</span>
+            <input id="processGuideServiceName" type="text" placeholder="server">
+          </label>
+        </div>
+        <div class="command-list" id="processGuideCommands"></div>
       </div>
     </section>
     

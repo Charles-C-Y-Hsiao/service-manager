@@ -143,10 +143,13 @@ function readManagerState() {
   try {
     const parsed = JSON.parse(fs.readFileSync(statePath, "utf8"));
     return {
-      services: parsed && typeof parsed.services === "object" && parsed.services ? parsed.services : {}
+      services: parsed && typeof parsed.services === "object" && parsed.services ? parsed.services : {},
+      selectedServices: Array.isArray(parsed.selectedServices)
+        ? parsed.selectedServices.map((name) => String(name || "").trim()).filter(Boolean)
+        : []
     };
   } catch (_error) {
-    return { services: {} };
+    return { services: {}, selectedServices: [] };
   }
 }
 
@@ -731,6 +734,23 @@ app.get("/api/service-events", (request, response) => {
     : serviceEvents;
 
   response.json({ ok: true, events: events.slice(0, limit) });
+});
+
+app.get("/api/selected-services", (_request, response) => {
+  response.json({ ok: true, selectedServices: managerState.selectedServices || [] });
+});
+
+app.put("/api/selected-services", (request, response) => {
+  const configuredNames = new Set(config.services.map((service) => service.name));
+  const selectedServices = Array.isArray(request.body.selectedServices)
+    ? request.body.selectedServices
+        .map((name) => String(name || "").trim())
+        .filter((name, index, names) => name && configuredNames.has(name) && names.indexOf(name) === index)
+    : [];
+
+  managerState.selectedServices = selectedServices;
+  writeManagerState();
+  response.json({ ok: true, selectedServices });
 });
 
 app.post("/api/service-events", (request, response) => {

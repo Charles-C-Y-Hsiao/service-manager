@@ -20,6 +20,16 @@
     getServiceEvents() {
       return requestJson("/api/service-events");
     },
+    getSelectedServices() {
+      return requestJson("/api/selected-services");
+    },
+    updateSelectedServices(selectedServices) {
+      return requestJson("/api/selected-services", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ selectedServices })
+      });
+    },
     getServiceLogs(name, options = {}) {
       const range = options.range === "all" ? "?range=all" : "";
       return requestJson(`/api/services/${encodeURIComponent(name)}/logs${range}`);
